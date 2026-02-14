@@ -6,6 +6,7 @@ import About from "@/components/About";
 import Projects from "@/components/Projects";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import ChatAgent from "@/components/ChatAgent";
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState("about");
@@ -54,6 +55,7 @@ export default function Home() {
         <Contact />
       </div>
       <Footer />
+      <ChatAgent />
     </div>
   );
 }

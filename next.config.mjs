@@ -12,4 +12,17 @@ const nextConfig = {
   trailingSlash: true,
 };
 
+// Proxy OpenAI API calls in dev to avoid CORS issues
+// Only added in dev mode to prevent warnings with output: export
+if (process.env.NODE_ENV !== "production") {
+  nextConfig.rewrites = async () => [
+    {
+      source: "/api/openai/:path*",
+      destination: "https://api.openai.com/:path*",
+    },
+  ];
+  // Don't enforce static export in dev so rewrites work cleanly
+  delete nextConfig.output;
+}
+
 export default nextConfig;
