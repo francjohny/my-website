@@ -9,7 +9,6 @@ import Footer from "@/components/Footer";
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState("about");
-  const [showSvgInterlude, setShowSvgInterlude] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {

@@ -1,7 +1,12 @@
 "use client";
 
 import { useState, FormEvent } from "react";
+import emailjs from "@emailjs/browser";
 import { randomRotation } from "@/utils/styles";
+
+const EMAILJS_SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID ?? "";
+const EMAILJS_TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID ?? "";
+const EMAILJS_PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY ?? "";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -39,8 +44,26 @@ export default function Contact() {
       return;
     }
 
+    if (!EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID || !EMAILJS_PUBLIC_KEY) {
+      setFormStatus({
+        type: "error",
+        message: "ERROR: EMAIL SERVICE NOT CONFIGURED",
+      });
+      setIsSubmitting(false);
+      return;
+    }
+
     try {
-      await new Promise((resolve) => setTimeout(resolve, 1000));
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        {
+          from_name: formData.name,
+          from_email: formData.email,
+          message: formData.message,
+        },
+        EMAILJS_PUBLIC_KEY,
+      );
       setFormStatus({
         type: "success",
         message: "MESSAGE TRANSMITTED SUCCESSFULLY",
@@ -79,15 +102,6 @@ export default function Contact() {
               <span className="text-brutalist-accent">COLLABORATE</span>. Send
               me a message and I'll respond as soon as possible.
             </p>
-
-            <div className="border-4 border-brutalist-black p-4 mb-8">
-              <div className="font-mono">
-                <div className="text-brutalist-accent">
-                  &gt; contact@francisjohny.com
-                </div>
-                <div>&gt; +1 (555) 123-4567</div>
-              </div>
-            </div>
           </div>
 
           <div className="col-span-12 lg:col-span-6">
