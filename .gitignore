@@ -33,6 +33,11 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
+# cloudflare worker
+worker/.dev.vars
+worker/node_modules
+worker/.wrangler
+
 # vercel
 .vercel
 

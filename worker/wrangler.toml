@@ -1,0 +1,8 @@
+name = "francis-portfolio-ai"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+# Allowed origins (your portfolio URL + localhost for dev)
+# Override via: npx wrangler secret put ALLOWED_ORIGINS
+[vars]
+ALLOWED_ORIGINS = "https://francjohny.github.io,http://localhost:3000,http://localhost:3001"

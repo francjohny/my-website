@@ -26,7 +26,7 @@ interface VisibleMessage {
 }
 
 // ── Constants ──────────────────────────────────────────────────────────────
-const OPENAI_API_KEY = process.env.NEXT_PUBLIC_OPENAI_API_KEY ?? "";
+const PROXY_URL = process.env.NEXT_PUBLIC_OPENAI_PROXY_URL ?? "";
 
 const SYSTEM_PROMPT = `You are an AI agent embedded in Francis Johny's portfolio website. You represent Francis in conversations with visitors.
 
@@ -187,19 +187,15 @@ async function streamChatCompletion(
   onToken: (token: string) => void,
   signal?: AbortSignal,
 ): Promise<{ content: string; toolCalls: ToolCall[] }> {
-  // Use local proxy in dev (Next.js rewrites handle CORS), direct/proxy URL in production
-  const apiUrl =
-    process.env.NODE_ENV === "development"
-      ? "/api/openai/v1/chat/completions/"
-      : process.env.NEXT_PUBLIC_OPENAI_PROXY_URL ||
-        "https://api.openai.com/v1/chat/completions";
+  // All requests go through the Cloudflare Worker proxy
+  // API key is injected server-side — never in the browser
+  if (!PROXY_URL) {
+    throw new Error("NEXT_PUBLIC_OPENAI_PROXY_URL not configured");
+  }
 
-  const res = await fetch(apiUrl, {
+  const res = await fetch(PROXY_URL, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${OPENAI_API_KEY}`,
-    },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       model: "gpt-4.1-mini",
       messages,
@@ -294,15 +290,25 @@ let sessionMessageCount = 0;
 function isRateLimited(): { limited: boolean; reason?: string } {
   // Session cap
   if (sessionMessageCount >= SESSION_MAX) {
-    return { limited: true, reason: "Session limit reached. Refresh the page to start a new conversation." };
+    return {
+      limited: true,
+      reason:
+        "Session limit reached. Refresh the page to start a new conversation.",
+    };
   }
   // Per-minute cap
   const now = Date.now();
-  while (messageTimestamps.length > 0 && now - messageTimestamps[0] > RATE_LIMIT_WINDOW_MS) {
+  while (
+    messageTimestamps.length > 0 &&
+    now - messageTimestamps[0] > RATE_LIMIT_WINDOW_MS
+  ) {
     messageTimestamps.shift();
   }
   if (messageTimestamps.length >= RATE_LIMIT_MAX) {
-    return { limited: true, reason: "Slow down — too many messages. Try again in a minute." };
+    return {
+      limited: true,
+      reason: "Slow down — too many messages. Try again in a minute.",
+    };
   }
   messageTimestamps.push(now);
   sessionMessageCount++;
@@ -379,14 +385,14 @@ export default function ChatAgent() {
         ]);
         return;
       }
-      if (!OPENAI_API_KEY) {
+      if (!PROXY_URL) {
         setVisibleMessages((prev) => [
           ...prev,
           {
             id: nextId(),
             role: "assistant",
             content:
-              "API key not configured. Set NEXT_PUBLIC_OPENAI_API_KEY in .env.local",
+              "Chat proxy not configured. Set NEXT_PUBLIC_OPENAI_PROXY_URL in .env.local",
           },
         ]);
         return;
