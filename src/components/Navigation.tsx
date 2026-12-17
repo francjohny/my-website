@@ -1,34 +1,25 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, type MouseEvent } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { FiMenu, FiX } from "react-icons/fi";
-import { randomRotation } from "@/utils/styles";
+import { scrollToId } from "@/utils/scroll";
+
+const SECTIONS = ["about", "projects", "consult", "contact"];
 
 interface NavigationProps {
-  activeTab: string;
-  scrollToSection: (sectionId: string) => void;
+  onOpenPalette: () => void;
 }
 
-export default function Navigation({
-  activeTab,
-  scrollToSection,
-}: NavigationProps) {
-  const [scrolled, setScrolled] = useState(false);
+export default function Navigation({ onOpenPalette }: NavigationProps) {
+  const pathname = usePathname();
+  const onHome = pathname === "/" || pathname === "";
+  const [activeSection, setActiveSection] = useState(onHome ? "about" : "");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [showFullName, setShowFullName] = useState(true);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const isScrolled = window.scrollY > 20;
-      if (isScrolled !== scrolled) {
-        setScrolled(isScrolled);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [scrolled]);
+  const [shortcut, setShortcut] = useState("⌘K");
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -37,29 +28,70 @@ export default function Navigation({
     return () => clearTimeout(timer);
   }, []);
 
-  const handleLogoClick = () => {
-    setShowFullName((current) => !current);
+  useEffect(() => {
+    if (!/Mac|iPhone|iPad/.test(navigator.platform)) setShortcut("Ctrl K");
+  }, []);
+
+  // Next's own hash scroll ignores scroll-margin, which leaves the target under this fixed nav.
+  useEffect(() => {
+    if (!window.location.hash) return;
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    const timer = window.setTimeout(() => scrollToId(id), 60);
+    return () => window.clearTimeout(timer);
+  }, [pathname]);
+
+  useEffect(() => {
+    setIsMobileMenuOpen(false);
+    if (!onHome) {
+      setActiveSection(pathname.startsWith("/projects") ? "projects" : "");
+      return;
+    }
+    const handleScroll = () => {
+      const current = SECTIONS.find((section) => {
+        const element = document.getElementById(section);
+        if (!element) return false;
+        const rect = element.getBoundingClientRect();
+        return rect.top <= 120 && rect.bottom >= 120;
+      });
+      if (current) setActiveSection(current);
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [onHome, pathname]);
+
+  const handleSectionClick = (event: MouseEvent<HTMLAnchorElement>, section: string) => {
+    setIsMobileMenuOpen(false);
+    if (onHome && scrollToId(section)) {
+      event.preventDefault();
+      setActiveSection(section);
+    }
   };
 
-  const handleMobileNavClick = (sectionId: string) => {
-    scrollToSection(sectionId);
-    setIsMobileMenuOpen(false);
+  const handleLogoClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (!onHome) return;
+    event.preventDefault();
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
   };
 
   return (
-    <nav className="brutalist-nav">
-      <div className="container mx-auto px-6 flex justify-between items-center flex-wrap">
-        <motion.button
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          whileHover={{
-            scale: 1.05,
-            transition: { duration: 0.2 },
-          }}
-          className="text-2xl font-black uppercase tracking-tighter"
+    <nav className="brutalist-nav" aria-label="Main">
+      <div className="container mx-auto px-6 flex justify-between items-center gap-4">
+        <Link
+          href="/"
           onClick={handleLogoClick}
+          onMouseEnter={() => setShowFullName(true)}
+          onMouseLeave={() => setShowFullName(false)}
+          className="text-2xl font-black uppercase tracking-tighter"
+          aria-label="Francis Johny, home"
         >
-          <div className="flex items-center">
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            className="flex items-center"
+            aria-hidden="true"
+          >
             <div className="relative inline-flex items-center">
               F
               <motion.div
@@ -111,66 +143,63 @@ export default function Navigation({
                 OHNY
               </motion.div>
             </div>
-          </div>
-        </motion.button>
+          </motion.div>
+        </Link>
 
-        <div className="hidden md:flex space-x-1 flex-wrap">
-          {["about", "projects", "contact"].map((item) => (
-            <button
-              key={item}
-              className={`brutalist-nav-link ${
-                activeTab === item ? "active" : ""
-              }`}
-              onClick={() => scrollToSection(item)}
-              style={randomRotation()}
+        <div className="hidden lg:flex space-x-1">
+          {SECTIONS.map((section) => (
+            <Link
+              key={section}
+              href={`/#${section}`}
+              onClick={(event) => handleSectionClick(event, section)}
+              className={`brutalist-nav-link ${activeSection === section ? "active" : ""}`}
+              aria-current={activeSection === section ? "true" : undefined}
             >
-              {item}
-            </button>
+              {section}
+            </Link>
           ))}
         </div>
 
-        <a
-          href="https://buymeacoffee.com/francjohny"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="brutalist-button hidden md:block"
-          style={{ transform: "rotate(2deg)", whiteSpace: "nowrap" }}
-        >
-          BUY ME A COFFEE
-        </a>
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={onOpenPalette}
+            className="brutalist-button !px-4 !py-2 md:!px-6 md:!py-3 whitespace-nowrap"
+            aria-haspopup="dialog"
+            aria-keyshortcuts="Meta+K Control+K"
+          >
+            Ask <span className="hidden md:inline text-brutalist-accent">{shortcut}</span>
+          </button>
 
-        <button
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="md:hidden text-brutalist-black text-2xl border-2 border-brutalist-black p-1"
-        >
-          {isMobileMenuOpen ? <FiX /> : <FiMenu />}
-        </button>
+          <button
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="lg:hidden text-brutalist-black text-2xl border-2 border-brutalist-black p-1"
+            aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-menu"
+          >
+            {isMobileMenuOpen ? <FiX aria-hidden="true" /> : <FiMenu aria-hidden="true" />}
+          </button>
+        </div>
       </div>
 
       {isMobileMenuOpen && (
-        <div className="md:hidden bg-brutalist-white border-t-4 border-brutalist-black">
+        <div id="mobile-menu" className="lg:hidden bg-brutalist-white border-t-4 border-brutalist-black">
           <div className="container mx-auto px-6 py-4 space-y-4">
-            {["about", "projects", "contact"].map((item) => (
-              <button
-                key={item}
+            {SECTIONS.map((section) => (
+              <Link
+                key={section}
+                href={`/#${section}`}
+                onClick={(event) => handleSectionClick(event, section)}
                 className={`block w-full text-left py-2 font-bold uppercase ${
-                  activeTab === item
+                  activeSection === section
                     ? "bg-brutalist-black text-brutalist-white px-2"
                     : "text-brutalist-black"
                 }`}
-                onClick={() => handleMobileNavClick(item)}
               >
-                {item}
-              </button>
+                {section}
+              </Link>
             ))}
-            <a
-              href="https://buymeacoffee.com/francjohny"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block w-full text-left py-2 font-bold uppercase text-brutalist-accent hover:bg-brutalist-black hover:text-brutalist-white px-2 transition-colors"
-            >
-              BUY ME A COFFEE
-            </a>
           </div>
         </div>
       )}

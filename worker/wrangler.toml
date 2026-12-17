@@ -5,4 +5,43 @@ compatibility_date = "2025-01-01"
 # Allowed origins (your portfolio URL + localhost for dev)
 # Override via: npx wrangler secret put ALLOWED_ORIGINS
 [vars]
-ALLOWED_ORIGINS = "https://francjohny.github.io,http://localhost:3000,http://localhost:3001"
+ALLOWED_ORIGINS = "https://francjohny.github.io,https://francjohny.com,https://www.francjohny.com,http://www.francjohny.com,http://localhost:3000,http://localhost:3001"
+# The only content the Ask assistant may answer from
+CORPUS_URL = "https://www.francjohny.com/llms-full.txt"
+# The structured content the MCP tools read
+SITE_JSON_URL = "https://www.francjohny.com/site.json"
+# Sender of contact-form emails; the domain must be onboarded to Cloudflare Email Sending.
+# The recipient is the CONTACT_TO secret, kept out of this public file.
+CONTACT_FROM = "contact@francjohny.com"
+
+# Ask questions per visitor IP per minute, counted per Cloudflare location
+[[ratelimits]]
+name = "RATE_LIMITER"
+# Any integer that is unique within your Cloudflare account
+namespace_id = "7301"
+
+  [ratelimits.simple]
+  limit = 10
+  period = 60
+
+# MCP requests per client IP per minute (no OpenAI cost, so more generous)
+[[ratelimits]]
+name = "MCP_RATE_LIMITER"
+namespace_id = "7302"
+
+  [ratelimits.simple]
+  limit = 60
+  period = 60
+
+# Contact messages per visitor IP per minute
+[[ratelimits]]
+name = "CONTACT_RATE_LIMITER"
+namespace_id = "7303"
+
+  [ratelimits.simple]
+  limit = 3
+  period = 60
+
+# Sends contact-form emails. On the Workers Free plan it can only send to verified destination addresses.
+[[send_email]]
+name = "CONTACT_EMAIL"

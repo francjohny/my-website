@@ -1,0 +1,22 @@
+"use client";
+
+import { useState, type ReactNode } from "react";
+import type { ProjectMeta } from "@/content/site";
+import CommandPalette from "./CommandPalette";
+import Footer from "./Footer";
+import Navigation from "./Navigation";
+
+export default function SiteShell({ projects, children }: { projects: ProjectMeta[]; children: ReactNode }) {
+  const [paletteOpen, setPaletteOpen] = useState(false);
+
+  return (
+    <div className="relative bg-brutalist-white">
+      <Navigation onOpenPalette={() => setPaletteOpen(true)} />
+      <main className="container mx-auto px-6 pb-12 text-brutalist-black" style={{ paddingLeft: 0 }}>
+        {children}
+      </main>
+      <Footer />
+      <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} projects={projects} />
+    </div>
+  );
+}

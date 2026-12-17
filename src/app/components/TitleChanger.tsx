@@ -4,43 +4,33 @@ import { useEffect } from "react";
 
 export default function TitleChanger() {
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    let pageTitle: string | null = null;
 
-    const originalTitle = "Francis Johny";
-    let currentTitle = originalTitle;
+    const away = (message: string) => {
+      if (pageTitle === null) pageTitle = document.title;
+      document.title = message;
+    };
+
+    const back = () => {
+      if (pageTitle === null) return;
+      document.title = pageTitle;
+      pageTitle = null;
+    };
 
     const handleVisibilityChange = () => {
-      if (document.hidden) {
-        currentTitle = "Come back soon! 👋";
-      } else {
-        currentTitle = originalTitle;
-      }
-      document.title = currentTitle;
+      if (document.hidden) away("Come back soon! 👋");
+      else back();
     };
+    const handleBlur = () => away("Missing you already! 🥺");
 
-    const handleBlur = () => {
-      currentTitle = "Missing you already! 🥺";
-      document.title = currentTitle;
-    };
-
-    const handleFocus = () => {
-      currentTitle = originalTitle;
-      document.title = currentTitle;
-    };
-
-    // Set initial title
-    document.title = originalTitle;
-
-    // Add event listeners
     document.addEventListener("visibilitychange", handleVisibilityChange);
     window.addEventListener("blur", handleBlur);
-    window.addEventListener("focus", handleFocus);
+    window.addEventListener("focus", back);
 
-    // Cleanup
     return () => {
       document.removeEventListener("visibilitychange", handleVisibilityChange);
       window.removeEventListener("blur", handleBlur);
-      window.removeEventListener("focus", handleFocus);
+      window.removeEventListener("focus", back);
     };
   }, []);
 

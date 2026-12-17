@@ -1,61 +1,30 @@
-"use client";
-
-import { useState, useEffect } from "react";
-import Navigation from "@/components/Navigation";
 import About from "@/components/About";
-import Projects from "@/components/Projects";
+import FeaturedProjects from "@/components/FeaturedProjects";
+import Consult from "@/components/Consult";
 import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
-import ChatAgent from "@/components/ChatAgent";
+import ThisSite from "@/components/ThisSite";
+import { getProjects, toMeta } from "@/content/projects";
+import { DOMAINS } from "@/content/site";
 
 export default function Home() {
-  const [activeTab, setActiveTab] = useState("about");
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const sections = ["about", "projects", "contact"];
-      const currentSection = sections.find((section) => {
-        const element = document.getElementById(section);
-        if (element) {
-          const rect = element.getBoundingClientRect();
-          return rect.top <= 100 && rect.bottom >= 100;
-        }
-        return false;
-      });
-
-      if (currentSection) {
-        setActiveTab(currentSection);
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      window.scrollTo({
-        top: element.offsetTop - 80,
-        behavior: "smooth",
-      });
-      setActiveTab(sectionId);
-    }
-  };
+  const projects = getProjects().map(toMeta);
+  const featured = projects.filter((project) => project.featured);
+  const domains = DOMAINS.map((name) => ({
+    name,
+    count: projects.filter((project) => project.domains.includes(name)).length,
+  })).filter((domain) => domain.count > 0);
 
   return (
-    <div className="relative bg-brutalist-white">
-      <Navigation activeTab={activeTab} scrollToSection={scrollToSection} />
-      <div
-        className="container mx-auto px-6 pb-12 text-brutalist-black"
-        style={{ paddingLeft: 0 }}
-      >
-        <About />
-        <Projects />
-        <Contact />
-      </div>
-      <Footer />
-      <ChatAgent />
-    </div>
+    <>
+      <About />
+      <FeaturedProjects
+        projects={featured.length > 0 ? featured : projects.slice(0, 4)}
+        total={projects.length}
+        domains={domains}
+      />
+      <Consult />
+      <Contact />
+      <ThisSite />
+    </>
   );
 }
