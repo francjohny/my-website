@@ -10,7 +10,7 @@
     "clean": "rm -rf .next out",
     "export": "next build",
     "prepare-deploy": "cp -r public/. out/ && touch out/.nojekyll && cp CNAME out/",
-    "publish": "gh-pages -d out --branch gh-pages --repo https://github.com/francjohny/my-website.git --dotfiles",
+    "publish": "gh-pages -d out --branch gh-pages --dotfiles",
     "deploy": "npm run clean && npm run export && npm run prepare-deploy && npm run publish"
   },
   "dependencies": {
