@@ -6,7 +6,6 @@ const nextConfig = {
   // Disable image optimization since we're doing static export
   images: {
     unoptimized: true,
-    domains: [],
   },
   // Enable static exports
   trailingSlash: true,

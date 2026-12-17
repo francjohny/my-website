@@ -21,7 +21,7 @@ function McpConnect({ url }: { url: string }) {
         <button
           type="button"
           onClick={copy}
-          className="inline-flex items-center gap-1 border-2 border-brutalist-white px-2 py-1 font-mono text-xs uppercase tracking-widest text-brutalist-white hover:bg-brutalist-white hover:!text-brutalist-black"
+          className="inline-flex items-center gap-1 border-2 border-brutalist-white px-2 py-1 font-mono text-xs uppercase tracking-widest text-brutalist-white hover:bg-brutalist-white hover:text-brutalist-black!"
         >
           {copied ? <FiCheck aria-hidden="true" /> : <FiCopy aria-hidden="true" />}
           {copied ? "Copied" : "Copy"}
@@ -53,7 +53,7 @@ export default function ThisSite() {
               <a
                 href={link.href}
                 {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className="inline-flex items-center gap-1 text-brutalist-white border-b-2 border-current hover:!text-brutalist-accent"
+                className="inline-flex items-center gap-1 text-brutalist-white border-b-2 border-current hover:text-brutalist-accent!"
               >
                 {link.label}
                 {link.external && <FiArrowUpRight aria-hidden="true" />}

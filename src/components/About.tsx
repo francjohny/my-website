@@ -74,8 +74,8 @@ export default function About() {
             </div>
           </div>
 
-          <div className="col-span-12 order-first lg:order-none lg:col-span-5 lg:col-start-8 lg:row-start-1 mb-8 lg:mb-0">
-            <div className="relative mx-auto max-w-[18rem] sm:max-w-[22rem] lg:max-w-none">
+          <div className="col-span-12 order-first lg:order-0 lg:col-span-5 lg:col-start-8 lg:row-start-1 mb-8 lg:mb-0">
+            <div className="relative mx-auto max-w-[18rem] sm:max-w-88 lg:max-w-none">
               <Image
                 src={`${basePath}/me-without-glasses.svg`}
                 alt="Hand-drawn caricature of Francis Johny"

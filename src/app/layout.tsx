@@ -58,7 +58,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="!scroll-smooth">
+    <html lang="en" className="scroll-smooth!">
       <body
         className={`${spaceGrotesk.className} ${styles.main} bg-white text-gray-900 relative pt-24 sm:pt-28`}
       >

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, type MouseEvent } from "react";
+import { useState, useEffect, useSyncExternalStore, type MouseEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
@@ -9,6 +9,9 @@ import { scrollToId } from "@/utils/scroll";
 
 const SECTIONS = ["about", "projects", "consult", "contact"];
 
+const noSubscription = () => () => {};
+const platformShortcut = () => (/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘K" : "Ctrl K");
+
 interface NavigationProps {
   onOpenPalette: () => void;
 }
@@ -16,20 +19,20 @@ interface NavigationProps {
 export default function Navigation({ onOpenPalette }: NavigationProps) {
   const pathname = usePathname();
   const onHome = pathname === "/" || pathname === "";
-  const [activeSection, setActiveSection] = useState(onHome ? "about" : "");
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [scrolledSection, setScrolledSection] = useState("about");
+  const activeSection = onHome ? scrolledSection : pathname.startsWith("/projects") ? "projects" : "";
+  // The menu belongs to the page it was opened on, so navigating closes it.
+  const [menuOpenOn, setMenuOpenOn] = useState<string | null>(null);
+  const isMobileMenuOpen = menuOpenOn === pathname;
+  const setIsMobileMenuOpen = (open: boolean) => setMenuOpenOn(open ? pathname : null);
   const [showFullName, setShowFullName] = useState(true);
-  const [shortcut, setShortcut] = useState("⌘K");
+  const shortcut = useSyncExternalStore(noSubscription, platformShortcut, () => "⌘K");
 
   useEffect(() => {
     const timer = setTimeout(() => {
       setShowFullName(false);
     }, 2000);
     return () => clearTimeout(timer);
-  }, []);
-
-  useEffect(() => {
-    if (!/Mac|iPhone|iPad/.test(navigator.platform)) setShortcut("Ctrl K");
   }, []);
 
   // Next's own hash scroll ignores scroll-margin, which leaves the target under this fixed nav.
@@ -41,11 +44,7 @@ export default function Navigation({ onOpenPalette }: NavigationProps) {
   }, [pathname]);
 
   useEffect(() => {
-    setIsMobileMenuOpen(false);
-    if (!onHome) {
-      setActiveSection(pathname.startsWith("/projects") ? "projects" : "");
-      return;
-    }
+    if (!onHome) return;
     const handleScroll = () => {
       const current = SECTIONS.find((section) => {
         const element = document.getElementById(section);
@@ -53,18 +52,21 @@ export default function Navigation({ onOpenPalette }: NavigationProps) {
         const rect = element.getBoundingClientRect();
         return rect.top <= 120 && rect.bottom >= 120;
       });
-      if (current) setActiveSection(current);
+      if (current) setScrolledSection(current);
     };
-    handleScroll();
+    const frame = requestAnimationFrame(handleScroll);
     window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [onHome, pathname]);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, [onHome]);
 
   const handleSectionClick = (event: MouseEvent<HTMLAnchorElement>, section: string) => {
     setIsMobileMenuOpen(false);
     if (onHome && scrollToId(section)) {
       event.preventDefault();
-      setActiveSection(section);
+      setScrolledSection(section);
     }
   };
 
@@ -146,7 +148,7 @@ export default function Navigation({ onOpenPalette }: NavigationProps) {
           </motion.div>
         </Link>
 
-        <div className="hidden lg:flex space-x-1">
+        <div className="hidden lg:flex">
           {SECTIONS.map((section) => (
             <Link
               key={section}
@@ -164,7 +166,7 @@ export default function Navigation({ onOpenPalette }: NavigationProps) {
           <button
             type="button"
             onClick={onOpenPalette}
-            className="brutalist-button !px-4 !py-2 md:!px-6 md:!py-3 whitespace-nowrap"
+            className="brutalist-button px-4! py-2! md:px-6! md:py-3! whitespace-nowrap"
             aria-haspopup="dialog"
             aria-keyshortcuts="Meta+K Control+K"
           >

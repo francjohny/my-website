@@ -264,7 +264,7 @@ function AnswerText({ text, onInternalLink }: { text: string; onInternalLink: (h
                 e.preventDefault();
                 onInternalLink(internal);
               }}
-              className="underline text-white hover:text-[#ff0000]"
+              className="underline text-white hover:text-brutalist-accent"
             >
               {label}
             </a>
@@ -277,7 +277,7 @@ function AnswerText({ text, onInternalLink }: { text: string; onInternalLink: (h
               href={url}
               target="_blank"
               rel="noopener noreferrer"
-              className="underline text-white hover:text-[#ff0000]"
+              className="underline text-white hover:text-brutalist-accent"
             >
               {label}
             </a>
@@ -346,10 +346,6 @@ export default function CommandPalette({ open, onOpenChange, projects }: Command
     if (!open) return;
     (mode === "answer" ? followUpRef : inputRef).current?.focus();
   }, [open, mode, loading]);
-
-  useEffect(() => {
-    setActiveIndex(0);
-  }, [query]);
 
   useEffect(() => {
     answerEndRef.current?.scrollIntoView({ block: "end" });
@@ -496,7 +492,7 @@ export default function CommandPalette({ open, onOpenChange, projects }: Command
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-[1000] flex items-start justify-center px-4 pt-[10vh]"
+          className="fixed inset-0 z-1000 flex items-start justify-center px-4 pt-[10vh]"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -521,13 +517,13 @@ export default function CommandPalette({ open, onOpenChange, projects }: Command
                 id="palette-title"
                 className="font-mono font-bold text-xs uppercase tracking-widest text-white"
               >
-                FRANCIS<span className="text-[#ff0000]">_</span>OS ·{" "}
+                FRANCIS<span className="text-brutalist-accent">_</span>OS ·{" "}
                 {mode === "search" ? "Search or ask" : "Ask"}
               </h2>
               <button
                 type="button"
                 onClick={close}
-                className="font-mono text-xs uppercase tracking-widest text-white hover:text-[#ff0000]"
+                className="font-mono text-xs uppercase tracking-widest text-white hover:text-brutalist-accent"
                 aria-label="Close"
               >
                 Esc
@@ -537,13 +533,16 @@ export default function CommandPalette({ open, onOpenChange, projects }: Command
             {mode === "search" ? (
               <>
                 <div className="flex items-center gap-3 border-b-4 border-black px-4 py-3 shrink-0">
-                  <span className="font-mono font-bold text-[#ff0000]" aria-hidden="true">
+                  <span className="font-mono font-bold text-brutalist-accent" aria-hidden="true">
                     &gt;
                   </span>
                   <input
                     ref={inputRef}
                     value={query}
-                    onChange={(e) => setQuery(e.target.value)}
+                    onChange={(e) => {
+                      setQuery(e.target.value);
+                      setActiveIndex(0);
+                    }}
                     onKeyDown={onSearchKeyDown}
                     placeholder="Search the site or ask a question"
                     aria-label="Search the site or ask a question"
@@ -554,7 +553,7 @@ export default function CommandPalette({ open, onOpenChange, projects }: Command
                     aria-activedescendant={items[activeIndex] ? `palette-item-${activeIndex}` : undefined}
                     autoComplete="off"
                     spellCheck={false}
-                    className="flex-1 bg-transparent font-mono text-base outline-none placeholder:text-gray-500"
+                    className="flex-1 bg-transparent font-mono text-base outline-hidden placeholder:text-gray-500"
                   />
                 </div>
                 <ul id="palette-results" role="listbox" aria-label="Results" className="overflow-y-auto py-2">
@@ -574,7 +573,7 @@ export default function CommandPalette({ open, onOpenChange, projects }: Command
                       >
                         {item.kind === "ask" ? (
                           <span className="flex items-center gap-2 min-w-0">
-                            <span className="font-mono font-bold text-[#ff0000] shrink-0">Ask</span>
+                            <span className="font-mono font-bold text-brutalist-accent shrink-0">Ask</span>
                             <span className="truncate">{item.question}</span>
                           </span>
                         ) : (
@@ -598,23 +597,23 @@ export default function CommandPalette({ open, onOpenChange, projects }: Command
             ) : (
               <>
                 <div
-                  className="flex-1 overflow-y-auto bg-[#0a0a0a] p-4 font-mono text-sm leading-relaxed min-h-[12rem]"
+                  className="flex-1 overflow-y-auto bg-[#0a0a0a] p-4 font-mono text-sm leading-relaxed min-h-48"
                   aria-live="polite"
                 >
                   {turns.map((turn, i) =>
                     turn.role === "user" ? (
                       <p key={i} className="text-white mb-3">
-                        <span className="text-[#ff0000] font-bold">$</span> {turn.content}
+                        <span className="text-brutalist-accent font-bold">$</span> {turn.content}
                       </p>
                     ) : (
-                      <p key={i} className="text-[#0cfa00] mb-5 whitespace-pre-wrap">
+                      <p key={i} className="text-terminal-green mb-5 whitespace-pre-wrap">
                         <span className="opacity-40">&gt;</span>{" "}
                         <AnswerText text={turn.content} onInternalLink={goTo} />
                       </p>
                     ),
                   )}
                   {loading && (
-                    <p className="text-[#0cfa00] mb-5 whitespace-pre-wrap" aria-hidden="true">
+                    <p className="text-terminal-green mb-5 whitespace-pre-wrap" aria-hidden="true">
                       <span className="opacity-40">&gt;</span>{" "}
                       {streaming && <AnswerText text={streaming} onInternalLink={goTo} />}
                       <span className="animate-pulse">&#9608;</span>
@@ -629,7 +628,7 @@ export default function CommandPalette({ open, onOpenChange, projects }: Command
                   <button
                     type="button"
                     onClick={backToSearch}
-                    className="font-mono text-xs uppercase tracking-widest border-b-2 border-current hover:text-[#ff0000] shrink-0"
+                    className="font-mono text-xs uppercase tracking-widest border-b-2 border-current hover:text-brutalist-accent shrink-0"
                   >
                     ← Search
                   </button>
@@ -641,12 +640,12 @@ export default function CommandPalette({ open, onOpenChange, projects }: Command
                     aria-label="Ask a follow-up question"
                     disabled={loading}
                     autoComplete="off"
-                    className="flex-1 min-w-0 bg-transparent font-mono text-base outline-none placeholder:text-gray-500"
+                    className="flex-1 min-w-0 bg-transparent font-mono text-base outline-hidden placeholder:text-gray-500"
                   />
                   <button
                     type="submit"
                     disabled={loading || !followUp.trim()}
-                    className="font-mono font-bold text-xs uppercase tracking-widest hover:text-[#ff0000] disabled:opacity-30 shrink-0"
+                    className="font-mono font-bold text-xs uppercase tracking-widest hover:text-brutalist-accent disabled:opacity-30 shrink-0"
                   >
                     Run
                   </button>

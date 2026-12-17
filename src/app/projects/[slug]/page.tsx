@@ -6,14 +6,14 @@ import ProjectActions from "@/components/ProjectActions";
 import { getProject, getProjects } from "@/content/projects";
 import { paths, profile } from "@/content/site";
 
-type Params = { params: { slug: string } };
+type Params = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
   return getProjects().map((project) => ({ slug: project.slug }));
 }
 
-export function generateMetadata({ params }: Params): Metadata {
-  const project = getProject(params.slug);
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const project = getProject((await params).slug);
   if (!project) return {};
   return {
     title: `${project.headline} · ${profile.name}`,
@@ -23,8 +23,8 @@ export function generateMetadata({ params }: Params): Metadata {
   };
 }
 
-export default function ProjectPage({ params }: Params) {
-  const project = getProject(params.slug);
+export default async function ProjectPage({ params }: Params) {
+  const project = getProject((await params).slug);
   if (!project) notFound();
 
   return (

@@ -56,8 +56,12 @@ export default function Contact() {
   const nameRef = useRef<HTMLInputElement>(null);
   const turnstileRef = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | null>(null);
-  const openedAt = useRef(Date.now());
+  const openedAt = useRef(0);
   const prefilled = useRef<string | null>(null);
+
+  useEffect(() => {
+    openedAt.current = Date.now();
+  }, []);
 
   // Load Turnstile only when the form is about to scroll into view.
   useEffect(() => {
@@ -206,18 +210,18 @@ export default function Contact() {
         <div className="brutalist-grid">
           <div className="col-span-12 lg:col-span-6 mb-8 lg:mb-0">
             <p className="text-xl mb-8 font-mono">
-              Let's{" "}
+              Let&apos;s{" "}
               <span className="strikethrough" aria-hidden="true">
                 talk
               </span>{" "}
               <span className="text-brutalist-accent">COLLABORATE</span>. Send
-              me a message and I'll respond as soon as possible.
+              me a message and I&apos;ll respond as soon as possible.
             </p>
           </div>
 
           <div className="col-span-12 lg:col-span-6">
             <form onSubmit={handleFormSubmit} className="space-y-6">
-              <div className="absolute -left-[10000px] w-px h-px overflow-hidden" aria-hidden="true">
+              <div className="absolute left-[-10000px] w-px h-px overflow-hidden" aria-hidden="true">
                 <label htmlFor="contact-website">Website (leave this empty)</label>
                 <input
                   id="contact-website"
@@ -229,7 +233,7 @@ export default function Contact() {
                   onChange={(e) => setHoneypot(e.target.value)}
                 />
               </div>
-              <div className="mb-4">
+              <div>
                 <label
                   htmlFor="contact-name"
                   className="block uppercase tracking-widest font-bold mb-2"
@@ -251,7 +255,7 @@ export default function Contact() {
                   required
                 />
               </div>
-              <div className="mb-4">
+              <div>
                 <label
                   htmlFor="contact-email"
                   className="block uppercase tracking-widest font-bold mb-2"
@@ -272,7 +276,7 @@ export default function Contact() {
                   required
                 />
               </div>
-              <div className="mb-4">
+              <div>
                 <label
                   htmlFor="contact-message"
                   className="block uppercase tracking-widest font-bold mb-2"
@@ -296,14 +300,14 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="brutalist-button w-full mt-4 hover:bg-brutalist-accent hover:text-brutalist-white transition-colors"
+                className="brutalist-button w-full hover:bg-brutalist-accent hover:text-brutalist-white transition-colors"
               >
                 {isSubmitting ? "PROCESSING..." : "SEND MESSAGE"}
               </button>
               <div role="status" aria-live="polite">
                 {formStatus.message && (
                   <div
-                    className={`p-4 mt-4 font-mono ${
+                    className={`p-4 font-mono ${
                       formStatus.type === "success"
                         ? "bg-brutalist-black text-terminal-green"
                         : "bg-brutalist-accent text-brutalist-white"

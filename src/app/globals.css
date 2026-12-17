@@ -1,16 +1,125 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
 
-:root {
-  --brutalist-black: #000;
-  --brutalist-white: #fff;
-  --brutalist-gray: #333;
-  --brutalist-accent: #ff0000;
-  --terminal-green: #0cfa00;
+@plugin '@tailwindcss/typography';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --background-image-gradient-radial: radial-gradient(var(--tw-gradient-stops));
+  --background-image-gradient-conic: conic-gradient(
+    from 180deg at 50% 50%,
+    var(--tw-gradient-stops)
+  );
+
+  --color-brutalist-black: #000;
+  --color-brutalist-white: #fff;
+  --color-brutalist-gray: #333;
+  --color-brutalist-accent: #ff0000;
+  --color-terminal-green: #0cfa00;
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+@utility brutalist-container {
+  @apply relative border-4 p-4 mb-8;
+  border-color: #000 !important;
+  background: #fff !important;
+  box-shadow: 12px 12px 0 #000;
+}
+
+@utility brutalist-button {
+  @apply relative px-8 py-4 border-4 uppercase font-bold tracking-widest;
+  background-color: #000;
+  color: #fff;
+  border-color: #000;
+  transition: all 0.1s ease;
+  box-shadow: 8px 8px 0 #ff0000;
+
+  &:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 12px 12px 0 #ff0000;
+  }
+
+  &:active {
+    transform: translate(0px, 0px);
+    box-shadow: 0px 0px 0 #ff0000;
+  }
+}
+
+@utility brutalist-nav {
+  @apply fixed top-0 inset-x-0 z-50 py-4 border-b-8;
+  background-color: #fff;
+  border-color: #000;
+}
+
+@utility brutalist-nav-link {
+  @apply uppercase font-bold tracking-widest px-4 py-2 border-2 mx-1;
+  color: #000 !important;
+  border-color: #000 !important;
+  transition: all 0.1s ease;
+
+  &:hover {
+    background-color: #000 !important;
+    color: #fff !important;
+  }
+
+  &.active {
+    background-color: #000 !important;
+    color: #fff !important;
+  }
+}
+
+@utility brutalist-input {
+  @apply block w-full bg-transparent border-4 p-4 font-mono;
+  border-color: #000;
+  color: #000;
+  transition: all 0.2s ease;
+
+  &:focus {
+    @apply outline-hidden;
+    box-shadow: 8px 8px 0 #ff0000;
+    transform: translate(-4px, -4px);
+  }
+}
+
+@utility glitch-text {
+  @apply relative inline-block;
+  color: #000;
+  letter-spacing: -0.05em;
+  animation: glitch-skew 1s infinite linear alternate-reverse;
+}
+
+@utility terminal-text {
+  color: #0cfa00 !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  text-shadow: 0 0 5px rgba(12, 250, 0, 0.5);
 }
 
 @layer base {
+  :root {
+    --brutalist-black: #000;
+    --brutalist-white: #fff;
+    --brutalist-gray: #333;
+    --brutalist-accent: #ff0000;
+    --terminal-green: #0cfa00;
+  }
+
   html {
     scroll-behavior: smooth;
   }
@@ -24,6 +133,11 @@
     cursor: crosshair;
   }
 
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
   :focus-visible {
     outline: 3px solid var(--brutalist-accent);
     outline-offset: 3px;
@@ -31,79 +145,6 @@
 
   [tabindex="-1"]:focus {
     outline: none;
-  }
-}
-
-@layer components {
-  .brutalist-container {
-    @apply relative border-4 p-4 mb-8;
-    border-color: #000 !important;
-    background: #fff !important;
-    box-shadow: 12px 12px 0 #000;
-  }
-
-  .brutalist-button {
-    @apply relative px-8 py-4 border-4 uppercase font-bold tracking-widest;
-    background-color: #000;
-    color: #fff;
-    border-color: #000;
-    transition: all 0.1s ease;
-    box-shadow: 8px 8px 0 #ff0000;
-  }
-
-  .brutalist-button:hover {
-    transform: translate(-4px, -4px);
-    box-shadow: 12px 12px 0 #ff0000;
-  }
-
-  .brutalist-button:active {
-    transform: translate(0px, 0px);
-    box-shadow: 0px 0px 0 #ff0000;
-  }
-
-  .brutalist-nav {
-    @apply fixed top-0 inset-x-0 z-50 py-4 border-b-8;
-    background-color: #fff;
-    border-color: #000;
-  }
-
-  .brutalist-nav-link {
-    @apply uppercase font-bold tracking-widest px-4 py-2 border-2 mx-1;
-    color: #000 !important;
-    border-color: #000 !important;
-    transition: all 0.1s ease;
-  }
-
-  .brutalist-nav-link:hover,
-  .brutalist-nav-link.active {
-    background-color: #000 !important;
-    color: #fff !important;
-  }
-
-  .brutalist-input {
-    @apply block w-full bg-transparent border-4 p-4 font-mono;
-    border-color: #000;
-    color: #000;
-    transition: all 0.2s ease;
-  }
-
-  .brutalist-input:focus {
-    @apply outline-none;
-    box-shadow: 8px 8px 0 #ff0000;
-    transform: translate(-4px, -4px);
-  }
-
-  .glitch-text {
-    @apply relative inline-block;
-    color: #000;
-    letter-spacing: -0.05em;
-    animation: glitch-skew 1s infinite linear alternate-reverse;
-  }
-
-  .terminal-text {
-    color: #0cfa00 !important;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    text-shadow: 0 0 5px rgba(12, 250, 0, 0.5);
   }
 }
 
