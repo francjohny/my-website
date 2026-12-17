@@ -1,0 +1,44 @@
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/389w0verai5pu.js"
+4:"/_next/static/chunks/1z20-lectli3i.js"
+5:I[39756,["$3","$4"],"default"]
+6:I[37457,["$3","$4"],"default"]
+d:"/_next/static/chunks/3th46oyg7o58_.js"
+e:I[22016,["$3","$4","$d"],""]
+10:I[21090,["$3","$4","$d"],"default"]
+14:"ViewportBoundary"
+15:I[97367,["$3","$4"],"$14"]
+16:"MetadataBoundary"
+17:I[97367,["$3","$4"],"$16"]
+18:"$Sreact.suspense"
+19:I[27201,["$3","$4"],"IconMark"]
+8:X
+8:C
+9:X
+f:T518,<h2>The problem</h2>
+<p>Analytics teams often wait for nightly batch jobs, and the streaming pipelines that promise fresher data tend to duplicate or drop events when a writer crashes halfway through a commit. The many small files that streaming produces then slow every query down.</p>
+<h2>The approach</h2>
+<p>A writer that reads from Kafka and commits to Apache Iceberg tables in transactions that record which Kafka offsets they contain, so a crash and restart never writes an event twice or skips one. Background compaction merges small files, schemas evolve without rewriting data, and the tables can be queried from DuckDB or any engine that reads Iceberg.</p>
+<h2>How it will be measured</h2>
+<p>Freshness from event to query at the 95th percentile, the number of lost or duplicated events under injected broker, network and process failures (the target is zero), and cost per gigabyte compared with nightly batch loads.</p>
+<h2>Milestones</h2>
+<ul>
+<li><input type="checkbox" disabled aria-label="To do">Exactly-once Kafka-to-Iceberg writer, with offsets stored in each commit.</li>
+<li><input type="checkbox" disabled aria-label="To do">Compaction and schema evolution.</li>
+<li><input type="checkbox" disabled aria-label="To do">Fault-injection test suite and published benchmarks.</li>
+</ul>
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","article",null,{"className":"pt-4 pb-24","children":[["$","$Le",null,{"href":"/projects/","className":"font-mono text-sm uppercase tracking-widest border-b-2 border-current hover:text-brutalist-accent","children":"← All projects"}],["$","div",null,{"className":"brutalist-container mt-8","style":{"padding":"clamp(1.5rem, 4vw, 3rem)"},"children":[["$","p",null,{"className":"font-mono text-xs uppercase tracking-widest mb-6","children":[["$","span",null,{"className":"font-bold text-brutalist-accent","children":"Streaming Lakehouse"}]," · ","Data · Distributed systems"]}],["$","h1",null,{"className":"massive-headline mb-6","style":{"fontSize":"clamp(2.25rem, 6vw, 5rem)","lineHeight":0.92},"children":"Exactly Once, or It Didn't Happen"}],["$","p",null,{"className":"text-xl sm:text-2xl font-bold leading-snug mb-10 max-w-[50ch]","children":"Streaming pipelines promise fresh data, then quietly duplicate or drop events when a writer crashes. Committing Kafka offsets and Apache Iceberg snapshots together, so analytics stays seconds fresh and every event lands exactly once."}],["$","div",null,{"className":"prose prose-lg max-w-[75ch] text-brutalist-black prose-headings:font-black prose-headings:uppercase prose-headings:tracking-tight prose-a:text-brutalist-accent prose-li:marker:text-brutalist-accent","dangerouslySetInnerHTML":{"__html":"$f"}}],["$","ul",null,{"className":"flex flex-wrap gap-2 mt-10","aria-label":"Stack","children":[["$","li","Go",{"className":"px-2 py-1 text-xs border-2 border-brutalist-black","children":"Go"}],["$","li","Kafka",{"className":"px-2 py-1 text-xs border-2 border-brutalist-black","children":"Kafka"}],["$","li","Apache Iceberg",{"className":"px-2 py-1 text-xs border-2 border-brutalist-black","children":"Apache Iceberg"}],["$","li","DuckDB",{"className":"px-2 py-1 text-xs border-2 border-brutalist-black","children":"DuckDB"}],["$","li","Object storage",{"className":"px-2 py-1 text-xs border-2 border-brutalist-black","children":"Object storage"}]]}],false]}],["$","$L10",null,{"project":{"title":"Streaming Lakehouse","headline":"Exactly Once, or It Didn't Happen","lookingFor":"A data engineer who has run Kafka and Iceberg in production, and a team with a real event stream to test against.","session":{"decide":"How to get your events from Kafka into queryable tables exactly once, and the architecture to get there.","review":"Send your pipeline design. The memo ranks the places events can be duplicated, lost or delayed, with fixes."}}}]]}],["$L11"],"$L12"]}],"p":"$@13","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"slug","t":"d","k":"streaming-lakehouse","s":[]},"h":96,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+1:[["children",{"s":"projects","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L15",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L17",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$18",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Exactly Once, or It Didn't Happen · Francis Johny"}],["$","meta","1",{"name":"description","content":"Streaming pipelines promise fresh data, then quietly duplicate or drop events when a writer crashes. Committing Kafka offsets and Apache Iceberg snapshots together, so analytics stays seconds fresh and every event lands exactly once."}],["$","link","2",{"rel":"canonical","href":"https://www.francjohny.com/projects/streaming-lakehouse/"}],["$","meta","3",{"property":"og:title","content":"Exactly Once, or It Didn't Happen"}],["$","meta","4",{"property":"og:description","content":"Streaming pipelines promise fresh data, then quietly duplicate or drop events when a writer crashes. Committing Kafka offsets and Apache Iceberg snapshots together, so analytics stays seconds fresh and every event lands exactly once."}],["$","meta","5",{"property":"og:url","content":"https://www.francjohny.com/projects/streaming-lakehouse/"}],["$","meta","6",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","7",{"name":"twitter:creator","content":"@francjohny_"}],["$","meta","8",{"name":"twitter:title","content":"Francis Johny"}],["$","meta","9",{"name":"twitter:description","content":"Francis Johny is an engineering leader based in London. He leads engineering teams and builds products, from systems design and cloud architecture down to the algorithms underneath."}],["$","meta","10",{"name":"twitter:image","content":"https://www.francjohny.com/og.png"}],["$","meta","11",{"name":"twitter:image:alt","content":"Francis Johny: Engineering leader · London, UK"}],["$","meta","12",{"name":"twitter:image:width","content":"1200"}],["$","meta","13",{"name":"twitter:image:height","content":"630"}],["$","link","14",{"rel":"icon","href":"/favicon.ico?favicon.3mmvyfd2_-i9y.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L19","15",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1a","v":null,"s":"$9"}},"u":"$@1b","b":"iw0VM38SLkac7xYc0y9Go"}
+1c:I[97367,["$3","$4"],"OutletBoundary"]
+11:["$","script","script-0",{"src":"/_next/static/chunks/3th46oyg7o58_.js","async":true}]
+12:["$","$L1c",null,{"children":["$","$18",null,{"name":"Next.MetadataOutlet","children":"$@1d"}]}]
+1b:true
+9:300
+1d:null
+9:C
+b:"$undefined"
+7:"$undefined"
+1a:"$undefined"
+13:"$undefined"

@@ -1,0 +1,46 @@
+# Francis Johny
+
+> Francis Johny is an engineering leader based in London. He leads engineering teams and builds products, from systems design and cloud architecture down to the algorithms underneath.
+
+## Projects
+Projects are hard engineering problems Francis wants to work on. For each one you can book a deep dive with him or build it with him. A project is built only if it links to a repo or demo; the rest are open ideas.
+- [Your Agent Needs a Flight Recorder](https://www.francjohny.com/projects/agent-flight-recorder/) (Agent Flight Recorder; AI & ML, Developer tooling): Agents fail like distributed systems: nondeterministically, across many steps, rarely the same way twice. How tracing, deterministic replay and regression evals turn “it worked yesterday” into a fixable bug.
+- [Your Cloud Bill Is an Optimization Problem](https://www.francjohny.com/projects/capacity-planner/) (Capacity Planner; Cloud & platform, Algorithms & optimization): Most companies buy reserved capacity with a spreadsheet and a guess. Framing commitments as a stochastic optimization problem, and showing finance the trade-off curve instead of a single number.
+- [Find the Bug Before Production Does: Deterministic Simulation Testing](https://www.francjohny.com/projects/simulation-lab/) (Simulation Lab; Distributed systems, Developer tooling): Distributed systems fail in orders no test suite thinks to try. How simulating the network, clocks and disks in one process turns rare race conditions into bugs you can replay from a single seed.
+- [From English to Optimal: LLMs as Operations Research Modelers](https://www.francjohny.com/projects/solver-copilot/) (Solver Copilot; Algorithms & optimization, AI & ML): Language models can't solve scheduling problems, but they can write the model a solver needs. How to generate constraint models from plain English, verify them before trusting them, and explain the answers so planners believe them.
+- [Run It When the Wind Blows](https://www.francjohny.com/projects/carbon-aware-scheduler/) (Carbon-Aware Scheduler; Cloud & platform, Algorithms & optimization): Much of the work in a data center could run hours later or in another region without anyone noticing, while the carbon intensity of the grid varies severalfold. Scheduling flexible jobs against carbon forecasts and deadlines, as an optimization problem a Kubernetes cluster can solve.
+- [Let the Compiler Check the AI](https://www.francjohny.com/projects/code-migration-agent/) (Code Migration Agent; Developer tooling, AI & ML): Framework upgrades take teams months, and language models can do the work but can't be trusted alone. Pairing codemods with a language model, and letting the type checker and the test suite approve every change before a person reviews it.
+- [Futurists Should Keep Score](https://www.francjohny.com/projects/futurist-ledger/) (Futurist Ledger; Data, AI & ML): Predictions without probabilities or deadlines can't be wrong, so they can't be trusted either. A public ledger of AI predictions, each with a probability, a resolution date and criteria written in advance, scored every year against frontier language models.
+- [The Server Is Optional](https://www.francjohny.com/projects/local-first-sync/) (Local-first Sync Engine; Systems design, Distributed systems): Apps that stall when the network drops are a design choice, not a law of nature. How CRDTs let every device keep a full copy, edit offline and merge without conflicts, and what it takes to make sync fast, compact and safe across app versions.
+- [Simulate the Reorg: Digital Twins for Engineering Organizations](https://www.francjohny.com/projects/org-twin/) (Org Twin; Engineering leadership, Algorithms & optimization): Leaders run org changes as one-shot experiments on real people. Borrowing simulation from operations research to test team splits and work-in-progress limits before committing to them.
+- [Don't Review Access Policies. Prove Them.](https://www.francjohny.com/projects/policy-prover/) (Policy Prover; Cloud & platform, Systems design): One overly broad access rule can expose an entire system, and code review can't see what a change really permits. Turning cloud access policies and firewall rules into logic, so an SMT solver can prove what a change allows before it merges.
+- [The Model Comes to Your Data](https://www.francjohny.com/projects/private-rag-webgpu/) (Private RAG on WebGPU; AI & ML): Legal, health and client documents often can't leave the device, which rules out hosted AI. Running retrieval and a small language model entirely in the browser on WebGPU, and measuring what that costs in quality and speed.
+- [Exactly Once, or It Didn't Happen](https://www.francjohny.com/projects/streaming-lakehouse/) (Streaming Lakehouse; Data, Distributed systems): Streaming pipelines promise fresh data, then quietly duplicate or drop events when a writer crashes. Committing Kafka offsets and Apache Iceberg snapshots together, so analytics stays seconds fresh and every event lands exactly once.
+
+## Open source
+- llms-mcp (not published yet): A drop-in Cloudflare Worker that serves any static site's content as llms.txt and an MCP server. Extracted from this site.
+- cpsat-verify (not published yet; part of Solver Copilot): Property-based tests for optimization models: generate instances, check every constraint, and catch modeling bugs before the solver runs.
+- simnet (not published yet; part of Simulation Lab): A simulated network, clock and disk for Go tests, driven by one seed so every failure replays exactly.
+- agent-replay (not published yet; part of Agent Flight Recorder): Record LLM agent runs as OpenTelemetry traces and replay them deterministically against recorded tool responses.
+- commit-optimizer (not published yet; part of Capacity Planner): Choose reserved, savings-plan and on-demand capacity from a cloud billing export by solving it as a stochastic optimization problem.
+- judge-calibrate (not published yet; part of Agent Flight Recorder): Measure how far to trust an LLM grader: agreement with human labels, confusion matrices and bootstrap confidence intervals.
+- brier (not published yet; part of Futurist Ledger): Forecast scoring and calibration plots for the Futurist Ledger.
+
+## Book a session
+Book a session on a hard engineering problem at any layer of the stack, or on your next career move. Areas: Systems design, Distributed systems, Cloud & platform, Data, Algorithms & optimization, AI & ML, Developer tooling, Engineering leadership. I work full time, so I keep a few slots each month.
+- [Intro call](https://cal.com/francjohny/intro) (15 min, Free): A quick call to see whether I can help with what you're working on.
+- [Engineering deep dive](https://cal.com/francjohny/deep-dive) (90 min, £250): One hard problem, at any layer of the stack. Bring it as a question, or send a design doc, architecture or codebase area beforehand, up to about 20 pages or one service, and I'll read it first.
+- [Career session](https://cal.com/francjohny/career) (60 min, £120): For experienced engineers stepping up: senior to staff, engineer to manager, or manager to CTO.
+
+## This site
+Built to be read by people and by AI agents. One content folder generates these pages, an llms.txt file, a ⌘K assistant that only answers from what's published here, and a Model Context Protocol server that Claude, ChatGPT or Cursor can query.
+- Full text: https://www.francjohny.com/llms-full.txt
+- Structured data: https://www.francjohny.com/site.json
+- MCP server (Streamable HTTP): https://francis-portfolio-ai.francjohny.workers.dev/mcp
+
+## Elsewhere
+- [GitHub](https://github.com/francjohny)
+- [LinkedIn](https://www.linkedin.com/in/francis-johny)
+- [X (Twitter)](https://x.com/francjohny_)
+- [YouTube](https://www.youtube.com/@FrancisJohnyIsWatchingYOU)
+- [Contact form](https://www.francjohny.com/#contact)

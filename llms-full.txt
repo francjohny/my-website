@@ -1,0 +1,413 @@
+# Francis Johny
+
+Source: https://www.francjohny.com/#about
+
+Francis Johny is an engineering leader based in London. He leads engineering teams and builds products, from systems design and cloud architecture down to the algorithms underneath.
+
+Roles: Engineering leader.
+Based in: London, UK.
+Describes himself as: Developer, Designer, Futurist.
+Motto, from the site: Human compiler / Runs on open source / Ship. Break. Learn. Repeat.
+
+## Projects
+Source: https://www.francjohny.com/projects/
+
+Projects are hard engineering problems Francis wants to work on. For each one you can book a deep dive with him or build it with him. A project is built only if it links to a repo or demo; the rest are open ideas.
+
+### Your Agent Needs a Flight Recorder (Agent Flight Recorder)
+Source: https://www.francjohny.com/projects/agent-flight-recorder/
+Agents fail like distributed systems: nondeterministically, across many steps, rarely the same way twice. How tracing, deterministic replay and regression evals turn “it worked yesterday” into a fixable bug.
+Areas: AI & ML, Developer tooling.
+Open to: consulting, collaborators.
+Engineering deep dive on this (90 min, £250), ending with a written memo. If you're still deciding: How to trace, replay and evaluate your agent, and which failures to fix first. If you have a design: Send your agent's architecture and a few failing runs. The memo ranks reliability risks and gaps in tracing and evals, with a fix for each. Book at https://cal.com/francjohny/deep-dive?notes=Agent%20Flight%20Recorder%3A%20Your%20Agent%20Needs%20a%20Flight%20Recorder%0A%0AWhat%20I'm%20working%20on%2C%20and%20any%20design%20I'll%20send%3A%20
+Looking for collaborators: Teams running LLM agents in production who can share anonymized traces, and an OpenTelemetry contributor.
+How it will be measured: Replay fidelity, agreement between LLM graders and human reviewers (Cohen's kappa), and bootstrap confidence intervals on every eval change.
+Stack: TypeScript, OpenTelemetry, MCP, DuckDB.
+
+#### The problem
+
+Agents fail like distributed systems: nondeterministically, across many steps, and rarely the same way twice. A failure seen in production is usually gone by the time someone tries to reproduce it, so teams end up patching prompts on instinct.
+
+#### The approach
+
+- Record every model call, tool call and state change as OpenTelemetry spans, following the GenAI semantic conventions so existing tracing backends can read them.
+- Replay a recorded run deterministically by serving the recorded model and tool responses, then let a developer change one step and re-run from that point.
+- Turn any recorded failure into a regression test, and cluster failures by their first divergent step so teams fix causes rather than symptoms.
+
+#### How it will be measured
+
+Replay fidelity (the share of runs that make identical decisions on replay), agreement between LLM graders and human reviewers measured with Cohen's kappa, and bootstrap confidence intervals on every change to an eval score.
+
+#### Milestones
+
+- [ ] Recorder SDK for TypeScript agents and a DuckDB trace store.
+- [ ] Deterministic replay with step-level edits.
+- [ ] Failure clustering and regression-test export.
+
+### Your Cloud Bill Is an Optimization Problem (Capacity Planner)
+Source: https://www.francjohny.com/projects/capacity-planner/
+Most companies buy reserved capacity with a spreadsheet and a guess. Framing commitments as a stochastic optimization problem, and showing finance the trade-off curve instead of a single number.
+Areas: Cloud & platform, Algorithms & optimization.
+Open to: consulting, collaborators.
+Engineering deep dive on this (90 min, £250), ending with a written memo. If you're still deciding: Whether to commit, how much and on what terms, with the cost-versus-risk trade-off spelled out. If you have a design: Send your current commitment plan or FinOps process. The memo ranks where it overpays or over-commits, with fixes. Book at https://cal.com/francjohny/deep-dive?notes=Capacity%20Planner%3A%20Your%20Cloud%20Bill%20Is%20an%20Optimization%20Problem%0A%0AWhat%20I'm%20working%20on%2C%20and%20any%20design%20I'll%20send%3A%20
+Looking for collaborators: A FinOps or platform team willing to backtest against anonymized billing data.
+How it will be measured: Cost and service-level violations against common rules of thumb, backtested on public cluster usage traces.
+Stack: Python, HiGHS, Quantile forecasting, Cloud billing exports.
+
+#### The problem
+
+Cloud commitments such as reserved instances and savings plans are among the largest financial decisions an engineering organization makes, and they are usually made in a spreadsheet with a single demand forecast. Commit too little and you overpay on demand; commit too much and you pay for idle capacity for years.
+
+#### The approach
+
+1. Forecast demand as quantiles rather than a single line, so the uncertainty is explicit.
+2. Solve a stochastic mixed-integer program that chooses commitment levels, terms and spot exposure to minimize expected cost while meeting a service-level target.
+3. Show the trade-off curve between cost and risk, and the marginal cost of each constraint, so finance and engineering decide together.
+
+#### How it will be measured
+
+Total cost and service-level violations compared with common rules of thumb, such as committing to the minimum of the last 30 days, backtested on public cluster usage traces such as Google's cluster data.
+
+#### Milestones
+
+- [ ] Quantile demand forecasts and a deterministic commitment model.
+- [ ] A stochastic version with spot interruptions and a service-level constraint.
+- [ ] Backtests on public traces, and a report finance can read.
+
+### Find the Bug Before Production Does: Deterministic Simulation Testing (Simulation Lab)
+Source: https://www.francjohny.com/projects/simulation-lab/
+Distributed systems fail in orders no test suite thinks to try. How simulating the network, clocks and disks in one process turns rare race conditions into bugs you can replay from a single seed.
+Areas: Distributed systems, Developer tooling.
+Open to: consulting, collaborators.
+Engineering deep dive on this (90 min, £250), ending with a written memo. If you're still deciding: Where deterministic simulation testing would catch your system's worst bugs, and what it would take to adopt it. If you have a design: Send the design of your replication, consensus or storage layer. The memo ranks the failure modes most likely to bite, with the tests that would catch them. Book at https://cal.com/francjohny/deep-dive?notes=Simulation%20Lab%3A%20Find%20the%20Bug%20Before%20Production%20Does%3A%20Deterministic%20Simulation%20Testing%0A%0AWhat%20I'm%20working%20on%2C%20and%20any%20design%20I'll%20send%3A%20
+Looking for collaborators: A Go engineer who knows Raft, or a team running a distributed database that wants its rarest bugs found first.
+How it will be measured: Bugs found per simulated hour, the share of failures that reproduce exactly from their seed, and violations caught that black-box tests miss.
+Stack: Go, Raft, Fault injection, Linearizability checking.
+
+#### The problem
+
+Distributed systems fail in interleavings that ordinary tests never try: a partition during leader election, a disk that stalls during a snapshot, a clock that jumps. When such a bug appears in production it is rarely reproducible, so it is rarely truly fixed.
+
+#### The approach
+
+Run the whole cluster in a single process with a simulated network, clock and disk, all driven by one random seed. The simulator injects partitions, crashes, message reordering and slow disks, records every client operation, and checks the history for linearizability. Any failure can be replayed exactly by re-running its seed.
+
+#### How it will be measured
+
+Bugs found per simulated hour of operation, the share of failures that reproduce exactly from their seed, and the number of violations caught that black-box fault-injection tests miss.
+
+#### Milestones
+
+- [ ] A Raft key-value store whose network, time and storage go through swappable interfaces.
+- [ ] A deterministic simulator with fault injection.
+- [ ] Linearizability checking, seed replay, and a write-up of the bugs found.
+
+### From English to Optimal: LLMs as Operations Research Modelers (Solver Copilot)
+Source: https://www.francjohny.com/projects/solver-copilot/
+Language models can't solve scheduling problems, but they can write the model a solver needs. How to generate constraint models from plain English, verify them before trusting them, and explain the answers so planners believe them.
+Areas: Algorithms & optimization, AI & ML.
+Open to: consulting, collaborators.
+Engineering deep dive on this (90 min, £250), ending with a written memo. If you're still deciding: Whether your scheduling or routing problem suits a constraint solver, how to model it, and where a language model can help. If you have a design: Send your current planning model or heuristic. The memo ranks modeling errors, missing constraints and the quickest wins in plan quality or solve time. Book at https://cal.com/francjohny/deep-dive?notes=Solver%20Copilot%3A%20From%20English%20to%20Optimal%3A%20LLMs%20as%20Operations%20Research%20Modelers%0A%0AWhat%20I'm%20working%20on%2C%20and%20any%20design%20I'll%20send%3A%20
+Looking for collaborators: An operations research practitioner, and a planning team with a real rostering or routing problem to test against.
+How it will be measured: Modeling accuracy and optimality gap on the public NL4Opt benchmark, against hand-written models.
+Stack: Python, OR-Tools CP-SAT, Structured LLM outputs, Property-based testing.
+
+#### The problem
+
+Planning problems such as staff rosters, delivery routes and production schedules are solved well by constraint solvers, but writing the model takes an operations research specialist. Language models can describe a problem fluently and still get the model subtly wrong: one constraint written backwards produces a confident plan that is infeasible or far from optimal.
+
+#### The approach
+
+1. A language model turns the plain-English description into a typed intermediate representation (sets, parameters, decision variables, constraints and an objective) using structured outputs rather than free-form code.
+2. A verifier generates small instances whose right answer is known or can be brute-forced, and checks the model against them before anyone trusts it.
+3. Google's CP-SAT solver finds the optimum on the real data.
+4. The copilot explains the result: which constraints bind, and what relaxing each one would buy, found by re-solving with that constraint loosened.
+
+#### How it will be measured
+
+Modeling accuracy and optimality gap on the public NL4Opt benchmark, compared with hand-written models, plus the share of modeling errors the verifier catches before solving.
+
+#### Milestones
+
+- [ ] Intermediate representation and CP-SAT code generation for scheduling problems.
+- [ ] Instance generator and verifier, with first NL4Opt results.
+- [ ] Explanations of binding constraints, and a public demo.
+
+### Run It When the Wind Blows (Carbon-Aware Scheduler)
+Source: https://www.francjohny.com/projects/carbon-aware-scheduler/
+Much of the work in a data center could run hours later or in another region without anyone noticing, while the carbon intensity of the grid varies severalfold. Scheduling flexible jobs against carbon forecasts and deadlines, as an optimization problem a Kubernetes cluster can solve.
+Areas: Cloud & platform, Algorithms & optimization.
+Open to: consulting, collaborators.
+Engineering deep dive on this (90 min, £250), ending with a written memo. If you're still deciding: How much of your compute could move in time or region, the likely emissions and cost savings, and where to start. If you have a design: Send your scheduling setup or sustainability plan. The memo ranks the savings you're leaving on the table, with the changes to make. Book at https://cal.com/francjohny/deep-dive?notes=Carbon-Aware%20Scheduler%3A%20Run%20It%20When%20the%20Wind%20Blows%0A%0AWhat%20I'm%20working%20on%2C%20and%20any%20design%20I'll%20send%3A%20
+Looking for collaborators: A Kubernetes scheduler contributor, and a team with flexible batch or training workloads.
+How it will be measured: Emissions avoided against running every job immediately, deadline misses and cost change, backtested on public cluster traces and grid data.
+Stack: Go, Kubernetes, OR-Tools, Time-series forecasting.
+
+#### The problem
+
+Much of the work in a data center, from nightly batch jobs to model training, could run a few hours later or in another region without anyone noticing. The carbon intensity of electricity varies severalfold across hours and regions, yet schedulers ignore it.
+
+#### The approach
+
+Forecast carbon intensity by region and hour from public grid data, then solve a deadline-constrained scheduling problem that decides when and where each flexible job runs, accounting for capacity and the cost of moving data. It runs as a Kubernetes scheduler plugin, so teams only label which jobs can wait, and until when.
+
+#### How it will be measured
+
+Emissions avoided compared with running every job immediately, deadline misses (the target is none) and the change in cost, backtested on public cluster traces and historical grid data.
+
+#### Milestones
+
+- [ ] Carbon-intensity forecasts from public grid data.
+- [ ] Scheduling model, and a simulator for backtests.
+- [ ] Kubernetes scheduler plugin and a backtest report.
+
+### Let the Compiler Check the AI (Code Migration Agent)
+Source: https://www.francjohny.com/projects/code-migration-agent/
+Framework upgrades take teams months, and language models can do the work but can't be trusted alone. Pairing codemods with a language model, and letting the type checker and the test suite approve every change before a person reviews it.
+Areas: Developer tooling, AI & ML.
+Open to: consulting, collaborators.
+Engineering deep dive on this (90 min, £250), ending with a written memo. If you're still deciding: How to run your migration: what codemods can handle, where a language model helps, and how to keep every change safe. If you have a design: Send your migration plan. The memo ranks risks to correctness and timeline, with the changes to make. Book at https://cal.com/francjohny/deep-dive?notes=Code%20Migration%20Agent%3A%20Let%20the%20Compiler%20Check%20the%20AI%0A%0AWhat%20I'm%20working%20on%2C%20and%20any%20design%20I'll%20send%3A%20
+Looking for collaborators: Maintainers of an open-source project facing a big migration, as a design partner.
+How it will be measured: The share of changes merged without human edits, type-check and test pass rates, and reviewer time per change, on public open-source migrations.
+Stack: TypeScript, tree-sitter, Codemods, LLMs, GitHub Actions.
+
+#### The problem
+
+Framework upgrades and API migrations across large codebases take teams months. Codemods handle the mechanical cases but stall on the messy ones; language models handle the messy ones but can't be trusted unsupervised.
+
+#### The approach
+
+Deterministic codemods make every change they safely can. A language model handles what's left, one small change at a time, and every change must pass the type checker and the existing tests before it's proposed. Changes are grouped into small pull requests, each with an explanation a reviewer can check quickly.
+
+#### How it will be measured
+
+The share of changes merged without human edits, type-check and test pass rates, and reviewer time per change, on public migrations in open-source projects.
+
+#### Milestones
+
+- [ ] Codemod engine, and a verification harness that runs the type checker and tests.
+- [ ] A language-model step for the cases codemods can't handle.
+- [ ] Results on public open-source migrations.
+
+### Futurists Should Keep Score (Futurist Ledger)
+Source: https://www.francjohny.com/projects/futurist-ledger/
+Predictions without probabilities or deadlines can't be wrong, so they can't be trusted either. A public ledger of AI predictions, each with a probability, a resolution date and criteria written in advance, scored every year against frontier language models.
+Areas: Data, AI & ML.
+Open to: consulting, collaborators.
+Engineering deep dive on this (90 min, £250), ending with a written memo. If you're still deciding: How to turn your team's forecasts and roadmap bets into predictions you can score, and how to track your calibration over time. If you have a design: Send your forecasting or planning process. The memo ranks where it hides uncertainty or can't be checked later, with fixes. Book at https://cal.com/francjohny/deep-dive?notes=Futurist%20Ledger%3A%20Futurists%20Should%20Keep%20Score%0A%0AWhat%20I'm%20working%20on%2C%20and%20any%20design%20I'll%20send%3A%20
+Looking for collaborators: Forecasters who want to co-write questions, and a data engineer to automate resolution from public sources.
+How it will be measured: Brier score against a naive baseline and against LLM forecasters.
+Stack: Next.js, Python, Public data feeds.
+
+#### The problem
+
+"Futurist" is an easy word to put on a website and a hard one to earn. Predictions without probabilities or deadlines can't be wrong, so they can't be trusted either.
+
+#### The approach
+
+Every prediction is published with a probability, a resolution date and resolution criteria written in advance. Questions resolve against public data where possible. Each December the ledger is scored, and the same questions are put to frontier language models so human and machine forecasting can be compared.
+
+#### How it will be measured
+
+Brier score against a naive baseline that always predicts the base rate, and against LLM forecasters, plus calibration plots: of the things predicted at 70%, did about 70% happen?
+
+#### Milestones
+
+- [ ] The first 20 predictions, published with resolution criteria.
+- [ ] Automated resolution from public data sources.
+- [ ] The first annual scoring, with LLM forecasters for comparison.
+
+### The Server Is Optional (Local-first Sync Engine)
+Source: https://www.francjohny.com/projects/local-first-sync/
+Apps that stall when the network drops are a design choice, not a law of nature. How CRDTs let every device keep a full copy, edit offline and merge without conflicts, and what it takes to make sync fast, compact and safe across app versions.
+Areas: Systems design, Distributed systems.
+Open to: consulting, collaborators.
+Engineering deep dive on this (90 min, £250), ending with a written memo. If you're still deciding: Whether local-first suits your app, which sync approach or CRDTs to use, and how to migrate. If you have a design: Send your sync or offline design. The memo ranks conflict, data-loss and schema-migration risks, with fixes. Book at https://cal.com/francjohny/deep-dive?notes=Local-first%20Sync%20Engine%3A%20The%20Server%20Is%20Optional%0A%0AWhat%20I'm%20working%20on%2C%20and%20any%20design%20I'll%20send%3A%20
+Looking for collaborators: A Rust engineer who has worked with CRDTs, and an app team that needs offline editing.
+How it will be measured: Convergence across millions of randomized concurrent edits, plus sync latency and storage overhead against Automerge and Yjs.
+Stack: Rust, WebAssembly, CRDTs, TypeScript, WebSockets.
+
+#### The problem
+
+Most apps treat the server as the only real copy of the data, so they stall when the network drops and can lose work when two people edit the same thing. Local-first software keeps a full copy on every device and syncs in the background, but the sync layer is where most attempts break: merges that silently drop edits, histories that grow without limit, and clients on different app versions that can't read each other's data.
+
+#### The approach
+
+- A document store built on conflict-free replicated data types (CRDTs) for text, lists and maps, written in Rust and compiled to WebAssembly so one core runs in browsers, servers and mobile apps.
+- A sync protocol that exchanges only the changes each side is missing, and compacts history once every replica has seen it.
+- Schema migrations that let clients on different app versions keep syncing.
+
+#### How it will be measured
+
+Property-based tests that apply millions of randomized concurrent edits, with simulated partitions and reconnections, and check that every replica ends up in the same state. Sync latency, memory and storage overhead are benchmarked against Automerge and Yjs.
+
+#### Milestones
+
+- [ ] CRDT core for text, lists and maps, with convergence property tests.
+- [ ] Sync protocol with history compaction.
+- [ ] An offline-first demo app and published benchmarks.
+
+### Simulate the Reorg: Digital Twins for Engineering Organizations (Org Twin)
+Source: https://www.francjohny.com/projects/org-twin/
+Leaders run org changes as one-shot experiments on real people. Borrowing simulation from operations research to test team splits and work-in-progress limits before committing to them.
+Areas: Engineering leadership, Algorithms & optimization.
+Open to: consulting, collaborators.
+Engineering deep dive on this (90 min, £250), ending with a written memo. If you're still deciding: What the reorganization you're weighing is likely to do to lead time, throughput and on-call load, and which alternatives to compare. If you have a design: Send your proposed org design. The memo ranks the handoffs, queues and dependencies most likely to slow delivery, with alternatives. Book at https://cal.com/francjohny/deep-dive?notes=Org%20Twin%3A%20Simulate%20the%20Reorg%3A%20Digital%20Twins%20for%20Engineering%20Organizations%0A%0AWhat%20I'm%20working%20on%2C%20and%20any%20design%20I'll%20send%3A%20
+Looking for collaborators: Engineering leaders with delivery data, such as DORA metrics or ticket history, and a reorganization they're weighing.
+How it will be measured: Backtests against historical delivery data, plus queueing sanity checks such as Little's Law.
+Stack: Python, SimPy, LLM agents.
+
+#### The problem
+
+Engineering leaders run reorganizations as one-shot experiments on real people. Team splits, new handoffs and work-in-progress limits change delivery in ways that are hard to predict and expensive to reverse.
+
+#### The approach
+
+An agent-based, discrete-event model of an engineering organization: teams with capacity, work items with dependencies, queues, incidents and context switching, calibrated against DORA metrics. Leaders try a change in the model first, such as splitting a team or capping work in progress, and compare lead time, throughput and incident load.
+
+#### How it will be measured
+
+Backtests that replay historical delivery data and compare predicted with actual lead times, plus queueing sanity checks such as Little's Law.
+
+#### Milestones
+
+- [ ] Discrete-event model of teams, queues and dependencies.
+- [ ] Calibration from DORA-style delivery data.
+- [ ] Scenario comparison for common reorganizations.
+
+### Don't Review Access Policies. Prove Them. (Policy Prover)
+Source: https://www.francjohny.com/projects/policy-prover/
+One overly broad access rule can expose an entire system, and code review can't see what a change really permits. Turning cloud access policies and firewall rules into logic, so an SMT solver can prove what a change allows before it merges.
+Areas: Cloud & platform, Systems design.
+Open to: consulting, collaborators.
+Engineering deep dive on this (90 min, £250), ending with a written memo. If you're still deciding: How to verify what your access policies and firewall rules really allow, and where to start. If you have a design: Send your access-control design or a sample of your policies. The memo ranks the riskiest access paths, with how to close each one. Book at https://cal.com/francjohny/deep-dive?notes=Policy%20Prover%3A%20Don't%20Review%20Access%20Policies.%20Prove%20Them.%0A%0AWhat%20I'm%20working%20on%2C%20and%20any%20design%20I'll%20send%3A%20
+Looking for collaborators: Someone with formal-methods experience, and a platform team with a large Terraform estate.
+How it will be measured: The share of seeded access bugs caught, false positives on real-world policies, and seconds per check in CI.
+Stack: Python, Z3 SMT solver, Terraform, Cloud IAM.
+
+#### The problem
+
+One overly broad access policy or firewall rule can expose an entire system, and code review struggles to see what a change actually permits. Policies combine across accounts, roles and resources, so the effective permissions are hard to work out by reading them.
+
+#### The approach
+
+Translate the access policies and network rules in a Terraform plan into logical formulas, then use the Z3 SMT solver to answer precise questions before merge: can anyone outside the organization read this storage bucket? Does this change grant any access that wasn't there before? When the answer is yes, show a concrete example request that would now succeed.
+
+#### How it will be measured
+
+The share of deliberately seeded access bugs caught, the false-positive rate on real-world policies, and seconds per check in CI.
+
+#### Milestones
+
+- [ ] Translation of access policies and network rules into SMT formulas.
+- [ ] Before-and-after checks with concrete counterexamples.
+- [ ] A CI action and an evaluation on seeded bugs.
+
+### The Model Comes to Your Data (Private RAG on WebGPU)
+Source: https://www.francjohny.com/projects/private-rag-webgpu/
+Legal, health and client documents often can't leave the device, which rules out hosted AI. Running retrieval and a small language model entirely in the browser on WebGPU, and measuring what that costs in quality and speed.
+Areas: AI & ML.
+Open to: consulting, collaborators.
+Engineering deep dive on this (90 min, £250), ending with a written memo. If you're still deciding: Whether your documents can be searched and answered on the device, which models fit, and what you trade in quality and speed. If you have a design: Send your retrieval-augmented generation design. The memo ranks privacy, retrieval-quality and cost risks, with fixes. Book at https://cal.com/francjohny/deep-dive?notes=Private%20RAG%20on%20WebGPU%3A%20The%20Model%20Comes%20to%20Your%20Data%0A%0AWhat%20I'm%20working%20on%2C%20and%20any%20design%20I'll%20send%3A%20
+Looking for collaborators: A WebGPU or model-quantization engineer, and a legal or health team that can't use hosted models.
+How it will be measured: Retrieval recall@10 and answer faithfulness against a server-side baseline, plus latency and memory on mid-range laptops.
+Stack: WebGPU, Transformers.js, IndexedDB, Web Workers.
+
+#### The problem
+
+Many teams can't send sensitive documents to a hosted model at all: legal, health and client material often must not leave the device. Retrieval-augmented generation usually assumes a server.
+
+#### The approach
+
+Run the whole pipeline in the browser: chunking, embeddings and a vector index stored in IndexedDB, plus a small quantized language model running on WebGPU in a Web Worker. Nothing is uploaded, and the app works offline once loaded.
+
+#### How it will be measured
+
+Retrieval recall@10 and answer faithfulness compared with a server-side pipeline on the same documents, plus time to first token and memory use on mid-range laptops.
+
+#### Milestones
+
+- [ ] In-browser embeddings and vector search over local files.
+- [ ] Answer generation with a small model on WebGPU.
+- [ ] Benchmarks against a server-side baseline.
+
+### Exactly Once, or It Didn't Happen (Streaming Lakehouse)
+Source: https://www.francjohny.com/projects/streaming-lakehouse/
+Streaming pipelines promise fresh data, then quietly duplicate or drop events when a writer crashes. Committing Kafka offsets and Apache Iceberg snapshots together, so analytics stays seconds fresh and every event lands exactly once.
+Areas: Data, Distributed systems.
+Open to: consulting, collaborators.
+Engineering deep dive on this (90 min, £250), ending with a written memo. If you're still deciding: How to get your events from Kafka into queryable tables exactly once, and the architecture to get there. If you have a design: Send your pipeline design. The memo ranks the places events can be duplicated, lost or delayed, with fixes. Book at https://cal.com/francjohny/deep-dive?notes=Streaming%20Lakehouse%3A%20Exactly%20Once%2C%20or%20It%20Didn't%20Happen%0A%0AWhat%20I'm%20working%20on%2C%20and%20any%20design%20I'll%20send%3A%20
+Looking for collaborators: A data engineer who has run Kafka and Iceberg in production, and a team with a real event stream to test against.
+How it will be measured: Freshness from event to query, zero lost or duplicated events under injected failures, and cost per gigabyte against nightly batch loads.
+Stack: Go, Kafka, Apache Iceberg, DuckDB, Object storage.
+
+#### The problem
+
+Analytics teams often wait for nightly batch jobs, and the streaming pipelines that promise fresher data tend to duplicate or drop events when a writer crashes halfway through a commit. The many small files that streaming produces then slow every query down.
+
+#### The approach
+
+A writer that reads from Kafka and commits to Apache Iceberg tables in transactions that record which Kafka offsets they contain, so a crash and restart never writes an event twice or skips one. Background compaction merges small files, schemas evolve without rewriting data, and the tables can be queried from DuckDB or any engine that reads Iceberg.
+
+#### How it will be measured
+
+Freshness from event to query at the 95th percentile, the number of lost or duplicated events under injected broker, network and process failures (the target is zero), and cost per gigabyte compared with nightly batch loads.
+
+#### Milestones
+
+- [ ] Exactly-once Kafka-to-Iceberg writer, with offsets stored in each commit.
+- [ ] Compaction and schema evolution.
+- [ ] Fault-injection test suite and published benchmarks.
+
+To build a project with Francis, use the contact form.
+
+## Open source libraries
+Source: https://www.francjohny.com/projects/#code
+
+- llms-mcp (not published yet): A drop-in Cloudflare Worker that serves any static site's content as llms.txt and an MCP server. Extracted from this site.
+- cpsat-verify (not published yet; part of Solver Copilot): Property-based tests for optimization models: generate instances, check every constraint, and catch modeling bugs before the solver runs.
+- simnet (not published yet; part of Simulation Lab): A simulated network, clock and disk for Go tests, driven by one seed so every failure replays exactly.
+- agent-replay (not published yet; part of Agent Flight Recorder): Record LLM agent runs as OpenTelemetry traces and replay them deterministically against recorded tool responses.
+- commit-optimizer (not published yet; part of Capacity Planner): Choose reserved, savings-plan and on-demand capacity from a cloud billing export by solving it as a stochastic optimization problem.
+- judge-calibrate (not published yet; part of Agent Flight Recorder): Measure how far to trust an LLM grader: agreement with human labels, confusion matrices and bootstrap confidence intervals.
+- brier (not published yet; part of Futurist Ledger): Forecast scoring and calibration plots for the Futurist Ledger.
+
+## Book a session
+Source: https://www.francjohny.com/#consult
+
+Book a session on a hard engineering problem at any layer of the stack, or on your next career move.
+Areas: Systems design, Distributed systems, Cloud & platform, Data, Algorithms & optimization, AI & ML, Developer tooling, Engineering leadership.
+I work full time, so I keep a few slots each month.
+
+### Intro call (15 min, Free)
+A quick call to see whether I can help with what you're working on.
+Outcome: A clear yes or no, and the best next step.
+Price: Free. Book at https://cal.com/francjohny/intro, which shows the available times. Booking is instant.
+
+### Engineering deep dive (90 min, £250)
+One hard problem, at any layer of the stack. Bring it as a question, or send a design doc, architecture or codebase area beforehand, up to about 20 pages or one service, and I'll read it first.
+Outcome: A written memo: the options and trade-offs, or the risks in your design ranked by impact, with a recommended path and next steps.
+Price: £250. Book at https://cal.com/francjohny/deep-dive, which shows the available times. Francis confirms each booking personally.
+
+### Career session (60 min, £120)
+For experienced engineers stepping up: senior to staff, engineer to manager, or manager to CTO.
+Outcome: A plan for your next move: what to work on, how to show it, and how to handle the conversations that decide it.
+Price: £120. Book at https://cal.com/francjohny/career, which shows the available times. Francis confirms each booking personally.
+
+## Contact and links
+
+The best way to reach Francis is the contact form at https://www.francjohny.com/#contact.
+- [GitHub](https://github.com/francjohny)
+- [LinkedIn](https://www.linkedin.com/in/francis-johny)
+- [X (Twitter)](https://x.com/francjohny_)
+- [YouTube](https://www.youtube.com/@FrancisJohnyIsWatchingYOU)
+- [Contact form](https://www.francjohny.com/#contact)
+
+## About this site
+Source: https://www.francjohny.com/#this-site
+
+Built to be read by people and by AI agents. One content folder generates these pages, an llms.txt file, a ⌘K assistant that only answers from what's published here, and a Model Context Protocol server that Claude, ChatGPT or Cursor can query.
+The assistant answers only from this file (https://www.francjohny.com/llms-full.txt), using an OpenAI model behind a Cloudflare Worker. Questions are sent to OpenAI to generate answers; the site itself does not store them.
+- Full text: https://www.francjohny.com/llms-full.txt
+- Structured data: https://www.francjohny.com/site.json
+- MCP server (Streamable HTTP): https://francis-portfolio-ai.francjohny.workers.dev/mcp
