@@ -1,6 +1,6 @@
-:HL["/_next/static/chunks/2o41wm890p-o3.css","style"]
+:HL["/_next/static/chunks/0lin12l_68xec.css","style"]
 :HL["/_next/static/media/237858b39a32779d-s.p.2cyn07wtgehh0.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"carbon-aware-scheduler","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"projects","h":64,"c":"$Q2"}]]
-0:{"b":"TZN-2wAPnpLciW9Ie7CY9","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"QAcIWzkUHl_b17P3ZFK-g","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

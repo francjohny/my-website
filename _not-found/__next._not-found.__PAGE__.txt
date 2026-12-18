@@ -1,25 +1,26 @@
 2:"$Sreact.fragment"
-3:"/_next/static/chunks/389w0verai5pu.js"
-4:"/_next/static/chunks/1z20-lectli3i.js"
-5:I[39756,["$3","$4"],"default"]
-6:I[37457,["$3","$4"],"default"]
-b:I[97367,["$3","$4"],"OutletBoundary"]
-c:"$Sreact.suspense"
-f:"ViewportBoundary"
-10:I[97367,["$3","$4"],"$f"]
-11:"MetadataBoundary"
-12:I[97367,["$3","$4"],"$11"]
-13:I[27201,["$3","$4"],"IconMark"]
-8:X
-8:C
+3:"/_next/static/chunks/3kd0gwfm-w7nu.js"
+4:"/_next/static/chunks/28ain-q8g_x7i.js"
+5:"/_next/static/chunks/40pxibnjlsc8j.js"
+6:I[39756,["$3","$4","$5"],"default"]
+7:I[37457,["$3","$4","$5"],"default"]
+c:I[97367,["$3","$4","$5"],"OutletBoundary"]
+d:"$Sreact.suspense"
+10:"ViewportBoundary"
+11:I[97367,["$3","$4","$5"],"$10"]
+12:"MetadataBoundary"
+13:I[97367,["$3","$4","$5"],"$12"]
+14:I[27201,["$3","$4","$5"],"IconMark"]
 9:X
-a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],null,["$","$Lb",null,{"children":["$","$c",null,{"name":"Next.MetadataOutlet","children":"$@d"}]}]]}],"p":"$@e","v":null,"s":"$9"}}]]
-1:[["children",{"s":"/_not-found","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
-0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L10",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L12",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$c",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Francis Johny"}],["$","meta","1",{"name":"description","content":"Francis Johny is an engineering leader based in London. He leads engineering teams and builds products, from systems design and cloud architecture down to the algorithms underneath."}],["$","link","2",{"rel":"canonical","href":"https://www.francjohny.com/"}],["$","meta","3",{"property":"og:title","content":"Francis Johny"}],["$","meta","4",{"property":"og:description","content":"Francis Johny is an engineering leader based in London. He leads engineering teams and builds products, from systems design and cloud architecture down to the algorithms underneath."}],["$","meta","5",{"property":"og:url","content":"https://www.francjohny.com/"}],["$","meta","6",{"property":"og:site_name","content":"Francis Johny"}],["$","meta","7",{"property":"og:image","content":"https://www.francjohny.com/og.png"}],["$","meta","8",{"property":"og:image:width","content":"1200"}],["$","meta","9",{"property":"og:image:height","content":"630"}],["$","meta","10",{"property":"og:image:alt","content":"Francis Johny: Engineering leader · London, UK"}],["$","meta","11",{"property":"og:type","content":"profile"}],["$","meta","12",{"property":"profile:first_name","content":"Francis"}],["$","meta","13",{"property":"profile:last_name","content":"Johny"}],["$","meta","14",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","15",{"name":"twitter:creator","content":"@francjohny_"}],["$","meta","16",{"name":"twitter:title","content":"Francis Johny"}],["$","meta","17",{"name":"twitter:description","content":"Francis Johny is an engineering leader based in London. He leads engineering teams and builds products, from systems design and cloud architecture down to the algorithms underneath."}],["$","meta","18",{"name":"twitter:image","content":"https://www.francjohny.com/og.png"}],["$","meta","19",{"name":"twitter:image:alt","content":"Francis Johny: Engineering leader · London, UK"}],["$","meta","20",{"name":"twitter:image:width","content":"1200"}],["$","meta","21",{"name":"twitter:image:height","content":"630"}],["$","link","22",{"rel":"icon","href":"/favicon.ico?favicon.3mmvyfd2_-i9y.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L13","23",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@14","v":null,"s":"$9"}},"u":"$@15","b":"TZN-2wAPnpLciW9Ie7CY9"}
-d:null
-15:true
-9:300
 9:C
-7:"$undefined"
-14:"$undefined"
-e:"$undefined"
+a:X
+b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],null,["$","$Lc",null,{"children":["$","$d",null,{"name":"Next.MetadataOutlet","children":"$@e"}]}]]}],"p":"$@f","v":null,"s":"$a"}}]]
+1:[["children",{"s":"/_not-found","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","template":["$","$L7",null,{}]}]]}],"p":"$@8","v":"$9","s":"$a"},"c":"$Qb"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L11",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L13",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$d",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Francis Johny"}],["$","meta","1",{"name":"description","content":"Francis Johny is an engineering leader based in London. He leads engineering teams and builds products, from systems design and cloud architecture down to the algorithms underneath."}],["$","link","2",{"rel":"canonical","href":"https://www.francjohny.com/"}],["$","meta","3",{"property":"og:title","content":"Francis Johny"}],["$","meta","4",{"property":"og:description","content":"Francis Johny is an engineering leader based in London. He leads engineering teams and builds products, from systems design and cloud architecture down to the algorithms underneath."}],["$","meta","5",{"property":"og:url","content":"https://www.francjohny.com/"}],["$","meta","6",{"property":"og:site_name","content":"Francis Johny"}],["$","meta","7",{"property":"og:image","content":"https://www.francjohny.com/og.png"}],["$","meta","8",{"property":"og:image:width","content":"1200"}],["$","meta","9",{"property":"og:image:height","content":"630"}],["$","meta","10",{"property":"og:image:alt","content":"Francis Johny: Engineering leader · London, UK"}],["$","meta","11",{"property":"og:type","content":"profile"}],["$","meta","12",{"property":"profile:first_name","content":"Francis"}],["$","meta","13",{"property":"profile:last_name","content":"Johny"}],["$","meta","14",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","15",{"name":"twitter:creator","content":"@francjohny_"}],["$","meta","16",{"name":"twitter:title","content":"Francis Johny"}],["$","meta","17",{"name":"twitter:description","content":"Francis Johny is an engineering leader based in London. He leads engineering teams and builds products, from systems design and cloud architecture down to the algorithms underneath."}],["$","meta","18",{"name":"twitter:image","content":"https://www.francjohny.com/og.png"}],["$","meta","19",{"name":"twitter:image:alt","content":"Francis Johny: Engineering leader · London, UK"}],["$","meta","20",{"name":"twitter:image:width","content":"1200"}],["$","meta","21",{"name":"twitter:image:height","content":"630"}],["$","link","22",{"rel":"icon","href":"/favicon.ico?favicon.3mmvyfd2_-i9y.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L14","23",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@15","v":null,"s":"$a"}},"u":"$@16","b":"QAcIWzkUHl_b17P3ZFK-g"}
+e:null
+16:true
+a:300
+a:C
+8:"$undefined"
+15:"$undefined"
+f:"$undefined"
