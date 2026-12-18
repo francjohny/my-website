@@ -17,7 +17,7 @@ export default function FeaturedProjects({ projects, total, domains }: Props) {
         </span>
       </h2>
       <p className="font-mono text-lg mb-8 max-w-[62ch]">
-        Hard engineering problems I want to work on, across the stack. For each one, you can book a deep dive with me
+        Hard engineering problems I like to work on, across the stack. For each one, you can book a deep dive with me
         or build it with me.
       </p>
 

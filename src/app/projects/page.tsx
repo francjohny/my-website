@@ -8,7 +8,7 @@ import { paths, profile } from "@/content/site";
 
 export const metadata: Metadata = {
   title: `Projects · ${profile.name}`,
-  description: `Hard engineering problems ${profile.name} wants to work on, across systems design, cloud, data, distributed systems, algorithms and AI. Book a deep dive on one, or build one with him.`,
+  description: `Hard engineering problems ${profile.name} likes to work on, across systems design, cloud, data, distributed systems, algorithms and AI. Book a deep dive on one, or build one with him.`,
   alternates: { canonical: paths.projects },
 };
 
@@ -25,7 +25,7 @@ export default async function ProjectsPage() {
         </span>
       </h1>
       <p className="font-mono text-lg mb-12 max-w-[62ch]">
-        Hard engineering problems I want to work on. For each one, you can book a deep dive with me or build it with
+        Hard engineering problems I like to work on. For each one, you can book a deep dive with me or build it with
         me. Where something is already built, the project links to it.
       </p>
 

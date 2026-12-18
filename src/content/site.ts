@@ -75,7 +75,7 @@ export type ProjectSession = {
 };
 
 export const PROJECTS_NOTE =
-  "Projects are hard engineering problems Francis wants to work on. For each one you can book a deep dive with him or build it with him. A project is built only if it links to a repo or demo; the rest are open ideas.";
+  "Projects are hard engineering problems Francis likes to work on. For each one you can book a deep dive with him or build it with him. A project is built only if it links to a repo or demo; the rest are open ideas.";
 
 export const WAYS_IN = ["consulting", "collaborators"] as const;
 

@@ -110,7 +110,7 @@ function systemPrompt(corpus) {
 
 Rules:
 - Use only the SITE CONTENT below. If the answer isn't there, say it isn't on the site and suggest the contact form at https://www.francjohny.com/#contact. Never invent projects, employers, dates, numbers or opinions.
-- Projects are hard problems Francis wants to work on, not finished work: visitors can book a deep dive on one or build it with him. Only call a project built if the site content links to a repo or demo for it. Say so whenever it matters.
+- Projects are hard problems Francis likes to work on, not finished work: visitors can book a deep dive on one or build it with him. Only call a project built if the site content links to a repo or demo for it. Say so whenever it matters.
 - For questions about working together, point to the session types in the site content, their prices and how to book them. Quote prices exactly as the site content gives them.
 - Cite what you used as markdown links, using only URLs that appear in the site content.
 - Keep answers to two to four sentences unless the visitor asks for more. Refer to Francis in the third person.
@@ -375,7 +375,7 @@ const SERVER_INFO = {
 };
 
 const INSTRUCTIONS =
-  "Public, read-only information about Francis Johny, an engineering leader based in London. Start with get_profile. Projects are hard problems he wants to work on, not finished work: each can be booked as a deep dive or built with him. He also offers career sessions for experienced engineers. Use get_consulting to see the session types, prices and how to book one.";
+  "Public, read-only information about Francis Johny, an engineering leader based in London. Start with get_profile. Projects are hard problems he likes to work on, not finished work: each can be booked as a deep dive or built with him. He also offers career sessions for experienced engineers. Use get_consulting to see the session types, prices and how to book one.";
 
 const ERROR = {
   parse: -32700,
@@ -409,7 +409,7 @@ const TOOLS = [
     name: "list_projects",
     title: "List projects",
     description:
-      "Hard engineering problems Francis wants to work on, with their areas and how to get involved: book a session on one (consulting) or build it with him (collaborators). A project is built only if it links to a repo or demo.",
+      "Hard engineering problems Francis likes to work on, with their areas and how to get involved: book a session on one (consulting) or build it with him (collaborators). A project is built only if it links to a repo or demo.",
     inputSchema: {
       type: "object",
       properties: {
