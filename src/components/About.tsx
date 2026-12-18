@@ -1,8 +1,8 @@
-import Image from "next/image";
 import { FiGithub, FiLinkedin, FiYoutube } from "react-icons/fi";
 import { FaXTwitter } from "react-icons/fa6";
 import { links, profile } from "@/content/site";
 import { tilt } from "@/utils/styles";
+import HeroCaricature from "./HeroCaricature";
 
 const SOCIALS = [
   { label: "GitHub", url: links.github, Icon: FiGithub },
@@ -12,7 +12,6 @@ const SOCIALS = [
 ];
 
 export default function About() {
-  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
   const [first, last] = profile.name.toUpperCase().split(" ");
 
   return (
@@ -75,24 +74,8 @@ export default function About() {
           </div>
 
           <div className="col-span-12 order-first lg:order-0 lg:col-span-5 lg:col-start-8 lg:row-start-1 mb-8 lg:mb-0">
-            <div className="relative mx-auto max-w-[18rem] sm:max-w-88 lg:max-w-none">
-              <Image
-                src={`${basePath}/me-without-glasses.svg`}
-                alt="Hand-drawn caricature of Francis Johny"
-                width={800}
-                height={800}
-                className="w-full h-auto"
-                priority
-              />
-              <Image
-                src={`${basePath}/me.svg`}
-                alt=""
-                aria-hidden="true"
-                width={800}
-                height={800}
-                className="w-full h-auto absolute inset-0 opacity-0 hover:opacity-100 transition-opacity duration-300"
-                priority
-              />
+            <div className="mx-auto max-w-[18rem] sm:max-w-88 lg:max-w-none">
+              <HeroCaricature />
             </div>
           </div>
 

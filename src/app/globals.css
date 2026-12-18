@@ -16,6 +16,14 @@
   --color-brutalist-gray: #333;
   --color-brutalist-accent: #ff0000;
   --color-terminal-green: #0cfa00;
+
+  --animate-talk: talk 0.24s ease-in-out infinite alternate;
+
+  @keyframes talk {
+    to {
+      translate: 0 -3px;
+    }
+  }
 }
 
 /*

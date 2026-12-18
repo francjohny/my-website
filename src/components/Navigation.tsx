@@ -1,16 +1,14 @@
 "use client";
 
-import { useState, useEffect, useSyncExternalStore, type MouseEvent } from "react";
+import { useState, useEffect, type MouseEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { FiMenu, FiX } from "react-icons/fi";
 import { scrollToId } from "@/utils/scroll";
+import { useShortcutLabel } from "@/utils/shortcut";
 
 const SECTIONS = ["about", "projects", "consult", "contact"];
-
-const noSubscription = () => () => {};
-const platformShortcut = () => (/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘K" : "Ctrl K");
 
 interface NavigationProps {
   onOpenPalette: () => void;
@@ -26,7 +24,7 @@ export default function Navigation({ onOpenPalette }: NavigationProps) {
   const isMobileMenuOpen = menuOpenOn === pathname;
   const setIsMobileMenuOpen = (open: boolean) => setMenuOpenOn(open ? pathname : null);
   const [showFullName, setShowFullName] = useState(true);
-  const shortcut = useSyncExternalStore(noSubscription, platformShortcut, () => "⌘K");
+  const shortcut = useShortcutLabel();
 
   useEffect(() => {
     const timer = setTimeout(() => {

@@ -25,11 +25,15 @@ import {
   profile,
   type ProjectMeta,
 } from "@/content/site";
+import { lookAtCaret } from "@/utils/gaze";
 import { scrollToId } from "@/utils/scroll";
+import Caricature from "./Caricature";
 
 const PROXY_URL = process.env.NEXT_PUBLIC_OPENAI_PROXY_URL ?? "";
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const HISTORY_SENT = 6;
+// A square around the face in the caricature's 960×560 drawing.
+const FACE_CROP = "345 130 340 340";
 
 type Entry = {
   id: string;
@@ -488,6 +492,10 @@ export default function CommandPalette({ open, onOpenChange, projects }: Command
     setMode("search");
   };
 
+  const thinking = loading && !streaming;
+  const answering = loading && !!streaming;
+  const status = mode === "search" ? "Search or ask" : thinking ? "Thinking…" : answering ? "Answering…" : "Ask";
+
   return (
     <AnimatePresence>
       {open && (
@@ -512,13 +520,25 @@ export default function CommandPalette({ open, onOpenChange, projects }: Command
             exit={reduceMotion ? undefined : { y: -12, scale: 0.98 }}
             transition={{ duration: 0.15, ease: "easeOut" }}
           >
-            <div className="bg-black px-4 py-2 flex items-center justify-between shrink-0">
+            <div
+              aria-hidden="true"
+              className={`absolute -top-11 -left-3 sm:-top-12 sm:-left-7 z-10 w-18 sm:w-20 aspect-square overflow-hidden border-4 border-black bg-white -rotate-6 shadow-[5px_5px_0_#ff0000] ${
+                answering ? "animate-talk" : ""
+              }`}
+            >
+              <Caricature
+                viewBox={FACE_CROP}
+                gaze={thinking ? "think" : "follow"}
+                glasses={answering}
+                className="block w-full h-full"
+              />
+            </div>
+            <div className="bg-black pl-18 sm:pl-16 pr-4 py-2 flex items-center justify-between shrink-0">
               <h2
                 id="palette-title"
                 className="font-mono font-bold text-xs uppercase tracking-widest text-white"
               >
-                FRANCIS<span className="text-brutalist-accent">_</span>OS ·{" "}
-                {mode === "search" ? "Search or ask" : "Ask"}
+                FRANCIS<span className="text-brutalist-accent">_</span>OS · {status}
               </h2>
               <button
                 type="button"
@@ -542,6 +562,7 @@ export default function CommandPalette({ open, onOpenChange, projects }: Command
                     onChange={(e) => {
                       setQuery(e.target.value);
                       setActiveIndex(0);
+                      lookAtCaret(e.target);
                     }}
                     onKeyDown={onSearchKeyDown}
                     placeholder="Search the site or ask a question"
@@ -635,7 +656,10 @@ export default function CommandPalette({ open, onOpenChange, projects }: Command
                   <input
                     ref={followUpRef}
                     value={followUp}
-                    onChange={(e) => setFollowUp(e.target.value)}
+                    onChange={(e) => {
+                      setFollowUp(e.target.value);
+                      lookAtCaret(e.target);
+                    }}
                     placeholder="Ask a follow-up"
                     aria-label="Ask a follow-up question"
                     disabled={loading}
